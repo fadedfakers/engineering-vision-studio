@@ -1,0 +1,40 @@
+{
+  "name": "教材工作台",
+  "kind": "dsh-dynamic-cordis-plugin",
+  "version": "1.0.0",
+  "files": {
+    "host": "host.js",
+    "client": "client.js"
+  },
+  "route": {
+    "kind": "prefix",
+    "path": "/evs-studio",
+    "serves": "EngineeringVisionStudio/（editor、exports、component-library、assets、projects）"
+  },
+  "rpc": ["status", "pages", "reloadRoot"],
+  "slots": [
+    {
+      "name": "sidebar.panellist",
+      "options": { "id": "evs-studio", "order": 50, "label": "教材工作台" },
+      "purpose": "左侧插件栏入口图标"
+    },
+    {
+      "name": "main",
+      "options": { "key": "evs-studio" },
+      "purpose": "全屏工作台面板（第0章成品 / 编辑器 / 页面选择 / 设备切换）"
+    },
+    {
+      "name": "conversation.input.dock",
+      "options": { "id": "evs-studio", "order": 5, "label": "教材工作台" },
+      "purpose": "输入框上方的折叠工作台与内置对话窗口"
+    }
+  ],
+  "services": {
+    "host": ["webServer", "fs"],
+    "client": ["slots", "layout", "styles", "timer"]
+  },
+  "requires": {
+    "workspace": "目录中含 exports/chapter-00-intro/index.html 与 projects/chapter-00-intro/project.json",
+    "platform": "DSH（cordis 预设）"
+  }
+}
