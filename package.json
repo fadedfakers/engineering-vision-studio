@@ -1,0 +1,12 @@
+{
+  "name": "engineering-vision-studio",
+  "version": "0.1.1",
+  "private": true,
+  "description": "工程视觉数字教材（分发版）：可视化编辑器 + 专业交互组件 + 静态网页发布",
+  "scripts": {
+    "start": "node tools/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>图像像素实验</title>
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <div class="evs-shell ipl-shell">
+      <header class="ipl-head">
+        <div class="ipl-headtext">
+          <h1 class="evs-title">图像像素实验</h1>
+          <p class="evs-sub">读取工程影像的像素坐标、RGB 与灰度，用放大镜看清一个像素与它的邻域。</p>
+        </div>
+        <span class="evs-chip" id="iplChip">钢桁架工程现场 · 640×360</span>
+      </header>
+
+      <div class="ipl-layout">
+        <section class="ipl-main" aria-label="影像与参数">
+          <div class="ipl-stage" id="iplStage">
+            <canvas
+              id="iplCanvas"
+              class="ipl-canvas"
+              width="640"
+              height="360"
+              tabindex="0"
+              role="img"
+              aria-describedby="iplStageHint"
+              aria-label="工程影像像素视图：移动鼠标或按方向键选择像素"
+            ></canvas>
+            <div class="ipl-empty" id="iplEmpty" hidden>
+              <p class="ipl-emptytitle">示例影像不可用</p>
+              <p class="ipl-emptytext">请点击「恢复默认」，或确认参数 image 为 steel-frame / crack / target。</p>
+              <button class="evs-btn" type="button" data-ipl-reset>恢复默认</button>
+            </div>
+          </div>
+
+          <p class="ipl-stagehint" id="iplStageHint">
+            在影像上移动鼠标或点击选择像素，按住拖动可连续采样；键盘 <span class="ipl-keys"><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></span>
+            逐像素移动（按住 <kbd>Shift</kbd> 一次 8 像素）。
+          </p>
+
+          <div class="ipl-controls">
+            <div class="ipl-field">
+              <label class="evs-label" for="iplImage">示例影像</label>
+              <select id="iplImage">
+                <option value="steel-frame">钢桁架工程现场</option>
+                <option value="crack">混凝土裂缝近景</option>
+                <option value="target">标定靶标与标尺</option>
+              </select>
+            </div>
+
+            <div class="ipl-field">
+              <label class="evs-label" for="iplZoom">放大倍数 <span class="evs-value" id="iplZoomVal">×8</span></label>
+              <input type="range" id="iplZoom" min="2" max="16" step="1" value="8" />
+              <div class="ipl-scale"><span>×2</span><span>×16</span></div>
+            </div>
+
+            <div class="ipl-field ipl-field--switches">
+              <span class="evs-label">放大镜显示</span>
+              <label class="ipl-check" for="iplGrid">
+                <input type="checkbox" id="iplGrid" checked />
+                <span>显示像素网格</span>
+              </label>
+              <label class="ipl-check" for="iplValues">
+                <input type="checkbox" id="iplValues" checked />
+                <span>显示像素数值</span>
+              </label>
+            </div>
+
+            <div class="ipl-field ipl-field--reset">
+              <button class="evs-btn ipl-reset" type="button" id="iplReset" data-ipl-reset>恢复默认</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="ipl-side">
+          <section class="ipl-card ipl-readout-card" aria-labelledby="iplReadoutTitle">
+            <h2 class="ipl-cardtitle" id="iplReadoutTitle">像素读数</h2>
+            <div class="ipl-readout" id="iplReadout" aria-live="polite" aria-atomic="true">
+              <div class="ipl-rd">
+                <span class="ipl-rdk">坐标 (x, y)</span>
+                <span class="ipl-rdv" id="iplCoord">—</span>
+              </div>
+              <div class="ipl-rd">
+                <span class="ipl-rdk">RGB</span>
+                <span class="ipl-rdv ipl-rgb">
+                  <i class="ipl-dot ipl-dot--r" aria-hidden="true"></i><span id="iplR">—</span>
+                  <i class="ipl-dot ipl-dot--g" aria-hidden="true"></i><span id="iplG">—</span>
+                  <i class="ipl-dot ipl-dot--b" aria-hidden="true"></i><span id="iplB">—</span>
+                </span>
+              </div>
+              <div class="ipl-rd">
+                <span class="ipl-rdk">灰度<br /><span class="ipl-formula">0.299R+0.587G+0.114B</span></span>
+                <span class="ipl-rdv" id="iplGray">—</span>
+              </div>
+              <div class="ipl-rd">
+                <span class="ipl-rdk">颜色 / 十六进制</span>
+                <span class="ipl-rdv ipl-hexrow">
+                  <span class="ipl-swatch" id="iplSwatch" aria-hidden="true"></span>
+                  <span id="iplHex">—</span>
+                </span>
+              </div>
+            </div>
+            <p class="ipl-sizenote" id="iplSize">该影像共 — × — = — 像素</p>
+            <div class="ipl-jump">
+              <label for="iplJumpX">跳转 X<input type="number" id="iplJumpX" min="0" step="1" inputmode="numeric" /></label>
+              <label for="iplJumpY">跳转 Y<input type="number" id="iplJumpY" min="0" step="1" inputmode="numeric" /></label>
+            </div>
+          </section>
+
+          <section class="ipl-card ipl-loupe-card" aria-labelledby="iplLoupeTitle">
+            <h2 class="ipl-cardtitle" id="iplLoupeTitle">放大镜</h2>
+            <div class="ipl-loupewrap">
+              <canvas
+                id="iplLoupe"
+                class="ipl-loupe"
+                width="240"
+                height="240"
+                role="img"
+                aria-label="采样点邻域放大视图"
+              ></canvas>
+            </div>
+            <p class="ipl-loupecap" id="iplLoupeCap">放大 ×8 · 覆盖 8×8 像素</p>
+            <p class="ipl-loupehint" id="iplLoupeHint" hidden></p>
+          </section>
+
+          <section class="ipl-card ipl-hist-card" aria-labelledby="iplHistTitle">
+            <h2 class="ipl-cardtitle" id="iplHistTitle">亮度直方图</h2>
+            <div class="ipl-histwrap" id="iplHistWrap">
+              <canvas
+                id="iplHist"
+                class="ipl-hist"
+                width="224"
+                height="96"
+                role="img"
+                aria-label="256 级灰度直方图，橙色竖线标出当前像素灰度"
+              ></canvas>
+            </div>
+            <p class="ipl-histcap" id="iplHistCap">竖线：当前灰度 —</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="ipl-notes">
+        <p><strong>操作</strong>：在影像上移动或点击选择像素，调节放大倍数观察邻域。</p>
+        <p>
+          <strong>观察</strong>：一个像素只是一个灰度/RGB
+          值；把 8×8 个像素放大，裂缝边缘的灰度是渐变的，不是一条锐利的分割线。
+        </p>
+      </div>
+
+      <div class="evs-fallback" id="iplFallback" hidden></div>
+      <div class="evs-fallback" data-evs-error hidden></div>
+    </div>
+
+    <script src="../shared/theme.js"></script>
+    <script src="../shared/images.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

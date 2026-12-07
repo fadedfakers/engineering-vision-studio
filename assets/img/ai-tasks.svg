@@ -1,0 +1,94 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="分类、目标检测与语义分割三种图像理解任务的对比">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe0ea"/>
+      <stop offset="1" stop-color="#eef3f6"/>
+    </linearGradient>
+    <linearGradient id="ground2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9b3a7"/>
+      <stop offset="1" stop-color="#8f8a80"/>
+    </linearGradient>
+    <g id="scene-art">
+      <rect width="520" height="330" fill="url(#sky2)"/>
+      <rect y="230" width="520" height="100" fill="url(#ground2)"/>
+      <g fill="#8a929b">
+        <rect x="40" y="120" width="150" height="110" rx="3"/>
+        <rect x="52" y="132" width="40" height="30" fill="#aeb6bd"/>
+        <rect x="104" y="132" width="40" height="30" fill="#aeb6bd"/>
+        <rect x="52" y="176" width="40" height="30" fill="#aeb6bd"/>
+        <rect x="104" y="176" width="40" height="30" fill="#aeb6bd"/>
+      </g>
+      <g stroke="#5c646d" stroke-width="6" fill="none">
+        <path d="M300 230 V70 H440"/>
+        <path d="M300 70 L360 70 M360 70 V110"/>
+      </g>
+      <g fill="#7b4a2a">
+        <rect x="345" y="110" width="46" height="26" rx="3"/>
+      </g>
+      <g fill="#2f6f7a">
+        <circle cx="230" cy="196" r="14"/>
+        <rect x="216" y="208" width="28" height="44" rx="6"/>
+        <rect x="212" y="250" width="12" height="44"/>
+        <rect x="236" y="250" width="12" height="44"/>
+      </g>
+      <g fill="#d98324">
+        <rect x="206" y="182" width="48" height="10" rx="3"/>
+      </g>
+      <g stroke="#9aa3ab" stroke-width="3" fill="none">
+        <path d="M0 230 H520"/>
+      </g>
+    </g>
+    <clipPath id="mask-a"><rect x="0" y="0" width="220" height="330" rx="10"/></clipPath>
+    <clipPath id="mask-b"><rect x="0" y="0" width="520" height="330" rx="10"/></clipPath>
+    <filter id="soft2"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f7f8fa"/>
+  <g opacity="0.9">
+    <rect x="70" y="60" width="4" height="56" fill="#d98324"/>
+    <text x="96" y="92" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="30" fill="#1f2731">同一张影像，三种不同的"看懂"方式</text>
+    <text x="96" y="128" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="19" fill="#6b7683">分类给出整张图的标签；检测给出框和类别；分割给出每个像素的归属</text>
+  </g>
+
+  <g transform="translate(70 180)">
+    <rect x="-1" y="-1" width="522" height="332" rx="12" fill="#fff" stroke="#dde2e8"/>
+    <g clip-path="url(#mask-b)"><use href="#scene-art"/></g>
+    <rect x="196" y="500" width="130" height="46" rx="8" fill="#1f5f8b"/>
+    <text x="216" y="531" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="20" fill="#fff">分类：工地</text>
+    <text x="330" y="531" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="18" fill="#6b7683">整图 1 个标签</text>
+  </g>
+
+  <g transform="translate(540 180)">
+    <rect x="-1" y="-1" width="522" height="332" rx="12" fill="#fff" stroke="#dde2e8"/>
+    <g clip-path="url(#mask-b)"><use href="#scene-art"/></g>
+    <g stroke="#c0392b" stroke-width="3" fill="none">
+      <rect x="26" y="108" width="178" height="134" rx="4"/>
+      <rect x="196" y="172" width="72" height="128" rx="4" stroke="#2a8f86"/>
+      <rect x="292" y="60" width="160" height="184" rx="4" stroke="#d98324"/>
+    </g>
+    <g font-family="Inter, 'Noto Sans SC', sans-serif" font-size="15">
+      <rect x="26" y="86" width="48" height="22" fill="#c0392b" rx="3"/><text x="34" y="102" fill="#fff">建筑</text>
+      <rect x="196" y="150" width="52" height="22" fill="#2a8f86" rx="3"/><text x="204" y="166" fill="#fff">人员</text>
+      <rect x="292" y="38" width="52" height="22" fill="#d98324" rx="3"/><text x="300" y="54" fill="#fff">塔吊</text>
+    </g>
+    <text x="196" y="531" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="20" fill="#c0392b">检测：3 个目标框</text>
+  </g>
+
+  <g transform="translate(1010 180)">
+    <rect x="-1" y="-1" width="522" height="332" rx="12" fill="#fff" stroke="#dde2e8"/>
+    <g clip-path="url(#mask-b)"><use href="#scene-art"/></g>
+    <g opacity="0.55">
+      <rect y="0" width="520" height="230" fill="#5f9ec9"/>
+      <rect y="230" width="520" height="100" fill="#7f8c99"/>
+      <rect x="26" y="108" width="178" height="134" fill="#c0392b"/>
+      <rect x="196" y="172" width="72" height="128" fill="#2a8f86"/>
+      <rect x="292" y="60" width="160" height="184" fill="#d98324"/>
+    </g>
+    <text x="196" y="531" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="20" fill="#2a8f86">分割：逐像素类别</text>
+  </g>
+
+  <text x="70" y="740" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="17" fill="#8b96a2">输入同一张影像</text>
+  <g stroke="#c3ccd5" stroke-width="2" fill="none">
+    <path d="M210 734 H330 M330 734 l-10 -5 M330 734 l-10 5"/>
+  </g>
+</svg>

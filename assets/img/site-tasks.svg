@@ -1,0 +1,146 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" width="1600" height="820" role="img" aria-label="工程现场总览：桥梁、监测测点、标靶、无人机与运维终端">
+  <defs>
+    <linearGradient id="st-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#122334"/>
+      <stop offset="0.6" stop-color="#234a63"/>
+      <stop offset="1" stop-color="#3d6a86"/>
+    </linearGradient>
+    <linearGradient id="st-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a2d3f"/>
+      <stop offset="1" stop-color="#0d1a24"/>
+    </linearGradient>
+    <linearGradient id="st-deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#243a4c"/>
+      <stop offset="1" stop-color="#162735"/>
+    </linearGradient>
+    <pattern id="st-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0 H0 V80" fill="none" stroke="#1d3145" stroke-width="1"/>
+    </pattern>
+    <pattern id="st-checker" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#f1ede2"/>
+      <rect width="10" height="10" fill="#1e2228"/>
+      <rect x="10" y="10" width="10" height="10" fill="#1e2228"/>
+    </pattern>
+    <radialGradient id="st-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e0b463" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#e0b463" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="st-frame"><rect width="1600" height="820"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#st-frame)">
+    <rect width="1600" height="820" fill="url(#st-sky)"/>
+    <rect width="1600" height="820" fill="url(#st-grid)" opacity="0.55"/>
+    <ellipse cx="1180" cy="330" rx="320" ry="200" fill="url(#st-glow)"/>
+
+    <!-- 地面 -->
+    <rect y="690" width="1600" height="130" fill="url(#st-ground)"/>
+    <g stroke="#1e3343" stroke-width="1.5" opacity="0.8">
+      <path d="M0 730 H1600 M0 780 H1600"/>
+      <path d="M120 690 L20 820 M360 690 L300 820 M700 690 L660 820 M980 690 L970 820 M1280 690 L1310 820"/>
+    </g>
+
+    <!-- 桥梁 -->
+    <g>
+      <rect x="60" y="300" width="700" height="34" fill="url(#st-deck)"/>
+      <path d="M60 300 H760" stroke="#3b566c" stroke-width="2"/>
+      <g stroke="#22384a" stroke-width="5" fill="none">
+        <path d="M70 300 V334 M130 300 V334 M190 300 V334 M250 300 V334 M310 300 V334 M370 300 V334 M430 300 V334 M490 300 V334 M550 300 V334 M610 300 V334 M670 300 V334 M730 300 V334"/>
+      </g>
+      <g stroke="#2b4357" stroke-width="4" fill="none">
+        <path d="M60 268 H760"/>
+        <path d="M70 268 L120 300 M130 268 L180 300 M130 300 L180 268 M190 268 L240 300 M250 268 L300 300 M250 300 L300 268 M310 268 L360 300 M370 268 L420 300 M370 300 L420 268 M430 268 L480 300 M490 268 L540 300 M550 268 L600 300 M610 268 L660 300 M670 268 L720 300 M730 268 L760 290"/>
+      </g>
+      <!-- 桥墩 -->
+      <g>
+        <rect x="210" y="334" width="56" height="356" fill="#1a2c3b"/>
+        <rect x="214" y="334" width="8" height="356" fill="#264052" opacity="0.75"/>
+        <path d="M210 690 H266" stroke="#0a1218" stroke-width="10"/>
+        <!-- 裂缝 -->
+        <path d="M232 470 L246 506 L236 542 L250 574" stroke="#0b1118" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M246 506 L262 520" stroke="#0b1118" stroke-width="3" fill="none" opacity="0.8"/>
+        <path d="M236 542 L220 552" stroke="#0b1118" stroke-width="3" fill="none" opacity="0.8"/>
+        <circle cx="246" cy="506" r="40" fill="#e05445" opacity="0.08"/>
+        <text x="276" y="500" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="18" fill="#e05445">D-07</text>
+        <text x="276" y="518" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="15" fill="#a86a63">0.32 mm</text>
+      </g>
+      <g>
+        <rect x="520" y="334" width="56" height="356" fill="#1a2c3b"/>
+        <rect x="524" y="334" width="8" height="356" fill="#264052" opacity="0.75"/>
+        <path d="M520 690 H576" stroke="#0a1218" stroke-width="10"/>
+        <circle cx="548" cy="470" r="5" fill="#4fc3b6" opacity="0.9"/>
+        <text x="566" y="466" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="16" fill="#62b9ad">S-12</text>
+      </g>
+      <!-- 监测测点（桥面） -->
+      <g>
+        <rect x="628" y="266" width="34" height="34" rx="4" fill="#16293a" stroke="#3d647e"/>
+        <path d="M645 266 V232" stroke="#3d647e" stroke-width="2"/>
+        <circle cx="645" cy="228" r="4" fill="#e0b463"/>
+        <circle cx="645" cy="228" r="12" fill="none" stroke="#e0b463" stroke-width="1.2" opacity="0.5"/>
+        <circle cx="645" cy="228" r="22" fill="none" stroke="#e0b463" stroke-width="1" opacity="0.25"/>
+        <text x="602" y="222" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="16" fill="#c9a56a">监测点</text>
+      </g>
+    </g>
+
+    <!-- 标靶架 -->
+    <g>
+      <path d="M780 690 L806 560 M830 690 L806 560 M806 560 V610" stroke="#2f4a5f" stroke-width="5" fill="none"/>
+      <rect x="766" y="470" width="80" height="80" fill="url(#st-checker)" stroke="#0d141b" stroke-width="2"/>
+      <path d="M806 550 V470" stroke="#0d141b" stroke-width="2"/>
+      <text x="856" y="480" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="16" fill="#8fa3b5">标靶 T-03</text>
+      <text x="856" y="498" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="15" fill="#6b8296">300 × 300 mm</text>
+    </g>
+
+    <!-- 无人机 -->
+    <g>
+      <g stroke="#6fd3d6" stroke-width="1.6" fill="none" opacity="0.75" stroke-dasharray="6 5">
+        <path d="M1080 300 L960 690 M1080 300 L1200 690 M1080 300 L1080 690"/>
+      </g>
+      <g fill="#0e1a24" stroke="#5a8098" stroke-width="2">
+        <rect x="1056" y="238" width="48" height="26" rx="6"/>
+        <path d="M1056 250 L1024 232 M1104 250 L1136 232 M1056 252 L1024 270 M1104 252 L1136 270" stroke-width="2"/>
+      </g>
+      <g fill="none" stroke="#7ba7c0" stroke-width="2">
+        <ellipse cx="1020" cy="230" rx="22" ry="5"/>
+        <ellipse cx="1140" cy="230" rx="22" ry="5"/>
+        <ellipse cx="1018" cy="272" rx="22" ry="5"/>
+        <ellipse cx="1142" cy="272" rx="22" ry="5"/>
+      </g>
+      <circle cx="1080" cy="266" r="7" fill="#16293a" stroke="#6fd3d6" stroke-width="2"/>
+      <circle cx="1077" cy="266" r="2.4" fill="#9fe6dc"/>
+      <text x="1160" y="226" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="16" fill="#8fa3b5">UAV-1</text>
+      <text x="1160" y="244" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="15" fill="#6b8296">重叠度 80%</text>
+    </g>
+
+    <!-- 现场运维终端 -->
+    <g>
+      <rect x="1250" y="540" width="250" height="150" rx="4" fill="#14232f" stroke="#3a5a72" stroke-width="2"/>
+      <rect x="1262" y="552" width="226" height="126" rx="2" fill="#0d1822" opacity="0.9"/>
+      <g fill="none" stroke="#1e3a4d" stroke-width="1">
+        <path d="M1272 660 H1478 M1272 630 H1478 M1272 600 H1478"/>
+      </g>
+      <g stroke="#4fc3b6" stroke-width="2" fill="none">
+        <path d="M1272 640 L1300 636 L1328 628 L1356 632 L1384 618 L1412 624 L1440 610 L1468 616"/>
+      </g>
+      <g fill="#4fc3b6">
+        <circle cx="1356" cy="632" r="2.6"/><circle cx="1412" cy="624" r="2.6"/><circle cx="1468" cy="616" r="2.6"/>
+      </g>
+      <g fill="#d98324" opacity="0.9">
+        <rect x="1272" y="568" width="60" height="10" rx="3"/>
+        <rect x="1340" y="568" width="40" height="10" rx="3" opacity="0.65"/>
+        <rect x="1388" y="568" width="26" height="10" rx="3" opacity="0.45"/>
+      </g>
+      <text x="1420" y="556" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="16" fill="#8fa3b5">OPS</text>
+      <path d="M1250 690 H1500" stroke="#0a1218" stroke-width="8"/>
+    </g>
+
+    <!-- 比例尺与指北 -->
+    <g opacity="0.75">
+      <path d="M70 758 H270" stroke="#6b8296" stroke-width="2"/>
+      <path d="M70 752 V764 M170 752 V764 M270 752 V764" stroke="#6b8296" stroke-width="2"/>
+      <text x="70" y="784" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="16" fill="#6b8296">0 — 25 m</text>
+      <path d="M1520 760 L1520 726 M1520 726 L1512 740 M1520 726 L1528 740" stroke="#6b8296" stroke-width="2" fill="none"/>
+      <text x="1534" y="742" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="16" fill="#6b8296">N</text>
+    </g>
+  </g>
+</svg>

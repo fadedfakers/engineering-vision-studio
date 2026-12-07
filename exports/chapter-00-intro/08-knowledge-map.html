@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工程视觉知识地图 · 第0章 工程视觉绪论</title>
+<meta name="description" content="把本章的概念放回一张图里：基础、技术、应用三层互相支撑。">
+<meta name="generator" content="EngineeringVisionStudio 0.1.0">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="runtime/reader.css">
+</head>
+<body id="top" data-page-id="p-08">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header"><a class="brand" href="index.html">第0章 工程视觉绪论 <small>第0章 工程视觉绪论</small></a><span class="header-spacer"></span><span class="page-count">08 / 08</span><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc">目录</button><nav class="header-nav" aria-label="翻页"><a href="07-digital-twin.html">← 上一页</a><a href="index.html">回到封面 →</a></nav></header><nav class="toc" id="toc" data-open="false" aria-label="全书目录"><p class="toc-heading">第0章 工程视觉绪论 · 第0章 工程视觉绪论</p><div class="toc-grid"><a class="toc-item" href="01-new-eyes.html"><span class="num">01</span><span>当工程师拥有一双新的眼睛</span></a><a class="toc-item" href="02-what-it-does.html"><span class="num">02</span><span>工程视觉可以做什么</span></a><a class="toc-item" href="03-pixels.html"><span class="num">03</span><span>一张照片里包含什么</span></a><a class="toc-item" href="04-camera-model.html"><span class="num">04</span><span>从像素到实际尺寸</span></a><a class="toc-item" href="05-processing-to-ai.html"><span class="num">05</span><span>从图像处理到AI</span></a><a class="toc-item" href="06-reconstruction.html"><span class="num">06</span><span>从二维图像到三维世界</span></a><a class="toc-item" href="07-digital-twin.html"><span class="num">07</span><span>从三维重建到工程运维</span></a><a class="toc-item" href="08-knowledge-map.html" aria-current="page"><span class="num">08</span><span>工程视觉知识地图</span></a></div><div class="toc-sub" data-page-outline></div></nav>
+<main class="article" id="main">
+<p class="eyebrow">第0章 工程视觉绪论 · 第 8 节</p>
+<header class="article-header">
+<h1>工程视觉知识地图</h1>
+<p class="lede">把本章的概念放回一张图里：基础、技术、应用三层互相支撑。</p>
+</header>
+<div class="page-meta"><span>更新于 2026-03-18</span><span>阅读约 2 分钟</span><span>图文小节</span></div>
+<p class="evs-p" data-block-id="b1" data-edit="text">本章从一次巡检讲起，走过像素、成像、图像处理、三维重建与数字孪生。最后把它们放回同一张图：底层是光与几何，中层是技术与算法，上层是工程应用。三层之间不是单向流水线，而是不断往返的循环。</p>
+<figure class="evs-figure evs-figure--full evs-align-center" data-block-id="b2"><img src="assets/img/knowledge-map.svg" alt="工程视觉知识地图：基础、技术与应用三层结构" loading="lazy" decoding="async"><figcaption class="evs-caption">工程视觉知识地图。任何上层应用出问题，都可以向下追问：是尺度没定、几何没校正，还是数据没对齐？</figcaption></figure>
+<h2 class="evs-heading" id="h-b3" data-block-id="b3" data-edit="text">三条主线</h2>
+<div class="evs-columns evs-columns--3" data-block-id="b4"><div class="evs-col"><h4 class="evs-col-heading">基础：光与几何</h4><p>成像模型、像素与采样、标定与几何变换、误差与不确定度。基础不牢，后面的精度就没有来源。</p></div><div class="evs-col"><h4 class="evs-col-heading">技术：从信号到理解</h4><p>图像处理、特征匹配、分类检测分割、摄影测量与三维重建、渲染与可视化。技术决定自动化程度。</p></div><div class="evs-col"><h4 class="evs-col-heading">应用：工程决策</h4><p>质量检测、尺寸测量、施工监控、健康监测、数字孪生与运维。应用决定什么才叫“有用”。</p></div></div>
+<h2 class="evs-heading" id="h-b5" data-block-id="b5" data-edit="text">接下来可以做的事</h2>
+<ol class="evs-list" data-block-id="b6" data-edit="items"><li>把「图像像素实验」里的采样点移动到裂缝边缘，记录 5 个像素的灰度，画出一条过渡曲线。</li><li>用「针孔相机成像」找出一组参数，使 1.2 m 高的目标恰好占 300 像素，并记录此时的 GSD。</li><li>拿一张自己拍的工程照片，估算它的 GSD：量一个已知尺寸的物体在照片里占多少像素。</li><li>挑一个本章提到的待开发实验（测量、检测、重建），写下你希望它回答的第一个工程问题。</li></ol>
+<figure class="evs-quote" data-block-id="b7"><blockquote data-edit="text">工程视觉不是让机器“看见”，而是让人能够复核机器看见了什么。</blockquote><figcaption class="evs-cite">—— 本章的立场</figcaption></figure>
+<aside class="evs-callout evs-callout--lab" data-block-id="b8"><div class="evs-callout-head"><svg class="evs-icon " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>后续实验</span></div><div class="evs-callout-body" data-edit="text">测量、检测、重建与数字孪生四个交互实验将在后续版本上线，届时本章页面无需重做，直接替换占位内容即可。</div></aside>
+<p class="evs-p" data-block-id="b9" data-edit="text">下一章将从一次完整的现场任务开始：给定一段桥梁底面的巡检影像，要求给出裂缝的位置、宽度与复核依据。到那时，本章的四个直觉会第一次同时派上用场。</p>
+<nav class="article-nav" aria-label="页脚翻页"><a class="prev" href="07-digital-twin.html"><span>上一页</span><strong>从三维重建到工程运维</strong></a><a class="next" href="index.html"><span>本章结束</span><strong>回到封面</strong></a></nav>
+<footer class="footer"><span>第0章 工程视觉绪论 · 工程视觉课程组</span><span>EngineeringVisionStudio 导出 · v0.1.0</span></footer>
+</main>
+<script src="runtime/reader.js" defer></script>
+</body>
+</html>

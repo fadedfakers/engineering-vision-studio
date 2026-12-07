@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="黄昏时分的工程现场：钢桁架桥、塔吊与测量相机">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1524"/>
+      <stop offset="0.42" stop-color="#173049"/>
+      <stop offset="0.68" stop-color="#3c5265"/>
+      <stop offset="0.82" stop-color="#a4632f"/>
+      <stop offset="1" stop-color="#d98b3c"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe0a3" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#f2a65a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f2a65a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2c3d"/>
+      <stop offset="1" stop-color="#0a1219"/>
+    </linearGradient>
+    <linearGradient id="tilt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1219" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0b1219" stop-opacity="0.55"/>
+    </linearGradient>
+    <g id="truss">
+      <path d="M0 0 H200 V14 H0 Z" fill="#070d14"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1120" cy="612" r="260" fill="url(#sun)"/>
+  <circle cx="1120" cy="612" r="34" fill="#ffd89b" opacity="0.9"/>
+
+  <g opacity="0.5" fill="#0c1826">
+    <path d="M0 640 L180 560 L320 600 L470 545 L640 615 L800 570 L980 620 L1200 565 L1400 610 L1600 555 V700 H0 Z"/>
+  </g>
+
+  <g fill="#060d15">
+    <path d="M0 700 H1600 V760 H0 Z"/>
+    <g>
+      <rect x="0" y="620" width="1600" height="9"/>
+      <rect x="0" y="700" width="1600" height="16"/>
+      <path d="M0 628 L1600 700 H1584 L0 636 Z"/>
+      <path d="M0 700 L1600 628 H1584 L0 692 Z"/>
+      <g stroke="#060d15" stroke-width="7" fill="none">
+        <path d="M120 624 V704 M240 628 V706 M360 633 V708 M480 638 V711 M600 643 V713 M720 648 V716 M840 653 V718 M960 658 V720 M1080 663 V722 M1200 668 V725 M1320 673 V727 M1440 678 V729 M1560 683 V731"/>
+      </g>
+      <path d="M120 630 L240 700 M240 630 L120 700 M360 638 L480 705 M480 638 L360 705 M600 646 L720 710 M720 646 L600 710 M840 654 L960 714 M960 654 L840 714 M1080 662 L1200 718 M1200 662 L1080 718 M1320 670 L1440 722 M1440 670 L1320 722" stroke="#060d15" stroke-width="7" fill="none"/>
+    </g>
+  </g>
+
+  <g fill="#04080d">
+    <rect x="1290" y="470" width="10" height="230"/>
+    <rect x="1290" y="470" width="150" height="8"/>
+    <rect x="1432" y="470" width="8" height="120"/>
+    <path d="M1295 470 L1330 392 L1340 392 L1310 470 Z"/>
+    <rect x="1380" y="300" width="6" height="170"/>
+    <path d="M1383 300 L1450 470 H1440 L1377 306 Z"/>
+    <path d="M1383 300 L1310 470 H1320 L1389 306 Z"/>
+    <rect x="1345" y="330" width="80" height="10"/>
+    <rect x="1340" y="455" width="30" height="45"/>
+    <rect x="1418" y="500" width="34" height="30"/>
+  </g>
+
+  <rect y="760" width="1600" height="140" fill="url(#water)"/>
+  <g stroke="#7a5a33" stroke-width="2" opacity="0.35">
+    <path d="M820 776 H1260 M900 792 H1200 M860 810 H1180 M940 828 H1300 M800 848 H1240 M880 866 H1160"/>
+  </g>
+
+  <g fill="#04080d">
+    <path d="M300 900 L312 800 H326 L338 900 Z"/>
+    <path d="M255 795 H392 L384 806 H262 Z"/>
+    <path d="M286 762 H360 L366 795 H280 Z"/>
+    <rect x="344" y="740" width="34" height="24" rx="4"/>
+    <rect x="372" y="746" width="22" height="12" rx="2" fill="#8c6a3f"/>
+    <circle cx="327" cy="733" r="7" fill="#8c6a3f" opacity="0.85"/>
+    <path d="M255 900 L262 830 H272 L280 900 Z"/>
+    <path d="M378 900 L370 830 H360 L352 900 Z"/>
+  </g>
+
+  <g opacity="0.55" stroke="#9fd6d2" stroke-width="2" fill="none">
+    <path d="M372 748 L520 660 L640 700"/>
+    <path d="M372 752 L540 720 L660 780"/>
+    <path d="M372 744 L500 610 L600 640"/>
+  </g>
+  <g fill="#9fd6d2" opacity="0.8">
+    <circle cx="520" cy="660" r="4"/><circle cx="640" cy="700" r="3"/><circle cx="540" cy="720" r="3"/>
+    <circle cx="660" cy="780" r="3"/><circle cx="500" cy="610" r="4"/><circle cx="600" cy="640" r="3"/>
+    <circle cx="700" cy="620" r="2.6"/><circle cx="760" cy="676" r="2.6"/><circle cx="820" cy="640" r="2.6"/>
+  </g>
+
+  <g opacity="0.9">
+    <rect x="70" y="70" width="4" height="72" fill="#d98324"/>
+    <text x="96" y="104" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="30" fill="#e8eef5" letter-spacing="2">工程现场 · 黄昏</text>
+    <text x="96" y="140" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="20" fill="#9fb3c6" letter-spacing="1">GNSS 基准点 · 全站仪 · 摄影测量相机</text>
+  </g>
+
+  <rect width="1600" height="900" fill="url(#tilt)" opacity="0.45"/>
+</svg>

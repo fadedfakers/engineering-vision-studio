@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>工程视觉数字教材 · 编辑器</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/reader-scope.css" />
+    <link rel="stylesheet" href="css/editor.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="logo" aria-hidden="true">EV</span>
+          <div class="project-id">
+            <span class="project-name" id="project-name">加载中…</span>
+            <span class="project-sub" id="project-sub">工程视觉数字教材</span>
+          </div>
+          <span class="dirty" id="dirty-flag" title="有未保存的修改" hidden>未保存</span>
+        </div>
+
+        <div class="topbar-center">
+          <div class="btn-group" role="group" aria-label="历史操作">
+            <button class="icon-btn" id="btn-undo" title="撤销（Ctrl+Z）">↶</button>
+            <button class="icon-btn" id="btn-redo" title="重做（Ctrl+Shift+Z）">↷</button>
+          </div>
+          <div class="device-switch" role="group" aria-label="预览设备">
+            <button data-device="desktop" class="is-active" title="桌面 1120px">桌面</button>
+            <button data-device="tablet" title="平板 820px">平板</button>
+            <button data-device="phone" title="手机 390px">手机</button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="btn" id="btn-open" title="打开已保存项目或导入 JSON">打开</button>
+          <button class="btn" id="btn-save" title="保存到浏览器本地（Ctrl+S）">保存</button>
+          <button class="btn" id="btn-preview" title="按学生看到的样子预览">预览</button>
+          <button class="btn btn-primary" id="btn-export" title="导出可独立浏览的静态网页">导出网页</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="panel panel-left">
+          <section class="panel-section pages-section">
+            <div class="panel-head">
+              <h2>页面</h2>
+              <button class="mini-btn" id="btn-add-page" title="新增页面">＋</button>
+            </div>
+            <ol class="page-list" id="page-list"></ol>
+            <p class="panel-hint">拖动页面右侧箭头可调整顺序；页面顺序即阅读顺序。</p>
+          </section>
+
+          <section class="panel-section library-section">
+            <div class="tabs" role="tablist">
+              <button class="tab is-active" data-tab="blocks" role="tab" aria-selected="true">内容块</button>
+              <button class="tab" data-tab="components" role="tab" aria-selected="false">组件库</button>
+            </div>
+            <div class="tab-body" id="tab-blocks">
+              <label class="search">
+                <span class="sr-only">搜索内容块</span>
+                <input type="search" id="block-search" placeholder="搜索：图片 / 表格 / 公式…" />
+              </label>
+              <div class="block-groups" id="block-groups"></div>
+            </div>
+            <div class="tab-body" id="tab-components" hidden>
+              <label class="search">
+                <span class="sr-only">搜索组件</span>
+                <input type="search" id="component-search" placeholder="搜索专业交互组件…" />
+              </label>
+              <div class="component-list" id="component-list"></div>
+            </div>
+          </section>
+        </aside>
+
+        <main class="canvas-area">
+          <div class="canvas-toolbar">
+            <div class="page-title-field">
+              <span class="field-label">页面标题</span>
+              <input type="text" id="page-title-input" aria-label="页面标题" />
+            </div>
+            <span class="canvas-hint" id="canvas-hint">把左侧内容块拖进页面，或点击追加到页尾</span>
+            <div class="canvas-actions">
+              <button class="mini-btn" id="btn-page-settings" title="页面设置">页面设置</button>
+            </div>
+          </div>
+          <div class="canvas-scroll" id="canvas-scroll">
+            <div class="device-frame" data-device="desktop" id="device-frame">
+              <div class="device-bar" aria-hidden="true">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="device-url" id="device-url">/ 第3页</span>
+              </div>
+              <div class="canvas-viewport">
+                <main class="evs-reader-scope article canvas-article" id="page-canvas" aria-label="页面编辑画布"></main>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <aside class="panel panel-right">
+          <div class="inspector" id="inspector"></div>
+        </aside>
+      </div>
+
+      <footer class="statusbar">
+        <span id="status-text">就绪</span>
+        <span class="status-spacer"></span>
+        <span id="status-tip">提示：双击文字直接编辑；Esc 取消选中；Ctrl+S 保存</span>
+      </footer>
+    </div>
+
+    <div class="modal" id="modal" hidden>
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <header class="modal-head">
+          <h2 id="modal-title">对话框</h2>
+          <button class="mini-btn" data-modal-close aria-label="关闭">×</button>
+        </header>
+        <div class="modal-body" id="modal-body"></div>
+        <footer class="modal-foot" id="modal-foot"></footer>
+      </div>
+    </div>
+
+    <div class="preview" id="preview" hidden>
+      <div class="preview-bar">
+        <strong>预览</strong>
+        <div class="device-switch" role="group" aria-label="预览设备">
+          <button data-preview-device="desktop" class="is-active">桌面</button>
+          <button data-preview-device="tablet">平板</button>
+          <button data-preview-device="phone">手机</button>
+        </div>
+        <span class="preview-note" id="preview-note">学生看到的样子（同一份阅读端样式）</span>
+        <button class="btn" id="btn-close-preview">关闭预览</button>
+      </div>
+      <div class="preview-stage" id="preview-stage">
+        <iframe id="preview-frame" title="页面预览"></iframe>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="../component-library/registry.js"></script>
+    <script src="../assets/manifest.js"></script>
+    <script src="../projects/chapter-00-intro/project.js"></script>
+    <script src="../runtime/render-blocks.js"></script>
+    <script src="../runtime/site-builder.js"></script>
+    <script src="js/util.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/inspector.js"></script>
+    <script src="js/panels.js"></script>
+    <script src="js/exporter.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从图像处理到AI · 第0章 工程视觉绪论</title>
+<meta name="description" content="滤波、边缘、阈值是工程师手写的规则；分类、检测、分割是从数据里学出来的规则。">
+<meta name="generator" content="EngineeringVisionStudio 0.1.0">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="runtime/reader.css">
+</head>
+<body id="top" data-page-id="p-05">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header"><a class="brand" href="index.html">第0章 工程视觉绪论 <small>第0章 工程视觉绪论</small></a><span class="header-spacer"></span><span class="page-count">05 / 08</span><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc">目录</button><nav class="header-nav" aria-label="翻页"><a href="04-camera-model.html">← 上一页</a><a href="06-reconstruction.html">下一页 →</a></nav></header><nav class="toc" id="toc" data-open="false" aria-label="全书目录"><p class="toc-heading">第0章 工程视觉绪论 · 第0章 工程视觉绪论</p><div class="toc-grid"><a class="toc-item" href="01-new-eyes.html"><span class="num">01</span><span>当工程师拥有一双新的眼睛</span></a><a class="toc-item" href="02-what-it-does.html"><span class="num">02</span><span>工程视觉可以做什么</span></a><a class="toc-item" href="03-pixels.html"><span class="num">03</span><span>一张照片里包含什么</span></a><a class="toc-item" href="04-camera-model.html"><span class="num">04</span><span>从像素到实际尺寸</span></a><a class="toc-item" href="05-processing-to-ai.html" aria-current="page"><span class="num">05</span><span>从图像处理到AI</span></a><a class="toc-item" href="06-reconstruction.html"><span class="num">06</span><span>从二维图像到三维世界</span></a><a class="toc-item" href="07-digital-twin.html"><span class="num">07</span><span>从三维重建到工程运维</span></a><a class="toc-item" href="08-knowledge-map.html"><span class="num">08</span><span>工程视觉知识地图</span></a></div><div class="toc-sub" data-page-outline></div></nav>
+<main class="article" id="main">
+<p class="eyebrow">第0章 工程视觉绪论 · 第 5 节</p>
+<header class="article-header">
+<h1>从图像处理到AI</h1>
+<p class="lede">滤波、边缘、阈值是工程师手写的规则；分类、检测、分割是从数据里学出来的规则。</p>
+</header>
+<div class="page-meta"><span>更新于 2026-03-18</span><span>阅读约 3 分钟</span><span>图文小节</span></div>
+<p class="evs-p" data-block-id="b1" data-edit="text">有了像素和尺度，接下来的问题是：怎么让程序“看出”裂缝在哪里？历史上先后出现了两类思路——手写规则，以及从数据中学习规则。今天两者在生产环境里通常一起使用。</p>
+<h2 class="evs-heading" id="h-b2" data-block-id="b2" data-edit="text">手工规则：滤波、边缘、阈值</h2>
+<p class="evs-p" data-block-id="b3" data-edit="text">最直接的做法是假设“裂缝比周围更暗”。于是流程变成：先平滑掉噪声，再增强对比度，然后检测灰度剧烈变化的位置，最后用一个阈值把候选区域切出来。每一步都有明确的数学含义，也都需要人为设定参数。</p>
+<ul class="evs-list" data-block-id="b4" data-edit="items"><li><strong>滤波</strong>：高斯平滑抑制噪声，中值滤波去掉孤立亮点；代价是细小结构被抹平。</li><li><strong>边缘</strong>：Sobel、Canny 等算子找出灰度梯度大的位置，对应裂缝的两条边。</li><li><strong>阈值</strong>：Otsu 等自适应方法把灰度分成前景与背景，光照不均时通常要分块处理。</li><li><strong>形态学</strong>：开运算去掉噪点，闭运算连接断裂，把“看起来像裂缝”的区域拼成一条。</li></ul>
+<h2 class="evs-heading" id="h-b5" data-block-id="b5" data-edit="text">学习出来的规则</h2>
+<p class="evs-p" data-block-id="b6" data-edit="text">手工规则的参数很难覆盖现场的变化：阴影、水渍、模板缝、光照方向都会让同一个阈值失效。深度学习换了一个思路——给模型大量标注样本，让它自己学习“什么看起来像裂缝”。代价是需要数据、算力和一套评估方法。</p>
+<figure class="evs-figure evs-figure--full evs-hotspot-figure" data-block-id="b7"><div class="evs-hotspot" data-hotspot data-mode="hover"><img src="assets/img/ai-tasks.svg" alt="同一张工地影像上的分类、检测与语义分割三种任务示意" loading="lazy" decoding="async"><div class="evs-hotspot-layer"><button type="button" class="evs-hotspot-dot" data-hotspot-index="0" style="left:20.7%;top:38.3%" data-title="分类：整图一个标签" data-text="输出这张图「有没有病害」，适合快速筛查，但不知道在哪里。" aria-label="1. 分类：整图一个标签" aria-expanded="false"><span class="evs-hotspot-num">1</span><span class="evs-hotspot-ring" aria-hidden="true"></span></button><button type="button" class="evs-hotspot-dot" data-hotspot-index="1" style="left:50%;top:38.3%" data-title="检测：每个目标一个框" data-text="输出框、类别与置信度，用来定位缺陷并计数；漏检与误检要一起看。" aria-label="2. 检测：每个目标一个框" aria-expanded="false"><span class="evs-hotspot-num">2</span><span class="evs-hotspot-ring" aria-hidden="true"></span></button><button type="button" class="evs-hotspot-dot" data-hotspot-index="2" style="left:79.4%;top:38.3%" data-title="分割：每个像素一个类别" data-text="输出逐像素类别，才能量出面积、宽度与走向，接近工程需要的量测。" aria-label="3. 分割：每个像素一个类别" aria-expanded="false"><span class="evs-hotspot-num">3</span><span class="evs-hotspot-ring" aria-hidden="true"></span></button></div><div class="evs-hotspot-card" data-hotspot-card hidden></div></div><figcaption class="evs-caption">同一张影像的三种「看懂」方式。把光标移到圆点上，看它们分别输出什么、能回答什么工程问题。</figcaption><ol class="evs-hotspot-legend" aria-label="标注点说明"><li><button type="button" class="evs-hotspot-legend-btn" data-hotspot-index="0"><span class="evs-hotspot-num">1</span><span class="evs-hotspot-legend-text"><strong>分类：整图一个标签</strong><span class="evs-hotspot-text">输出这张图「有没有病害」，适合快速筛查，但不知道在哪里。</span></span></button></li><li><button type="button" class="evs-hotspot-legend-btn" data-hotspot-index="1"><span class="evs-hotspot-num">2</span><span class="evs-hotspot-legend-text"><strong>检测：每个目标一个框</strong><span class="evs-hotspot-text">输出框、类别与置信度，用来定位缺陷并计数；漏检与误检要一起看。</span></span></button></li><li><button type="button" class="evs-hotspot-legend-btn" data-hotspot-index="2"><span class="evs-hotspot-num">3</span><span class="evs-hotspot-legend-text"><strong>分割：每个像素一个类别</strong><span class="evs-hotspot-text">输出逐像素类别，才能量出面积、宽度与走向，接近工程需要的量测。</span></span></button></li></ol></figure>
+<figure class="evs-figure evs-figure--full" data-block-id="b8"><div class="evs-table-wrap"><table class="evs-table"><thead><tr><th scope="col">任务</th><th scope="col">输出</th><th scope="col">常见指标</th><th scope="col">工程含义</th></tr></thead><tbody><tr><td>图像分类</td><td>整张图的类别</td><td>准确率、混淆矩阵</td><td>判断这一段有没有病害</td></tr><tr><td>目标检测</td><td>框、类别与置信度</td><td>mAP、召回率</td><td>定位缺陷并计数</td></tr><tr><td>语义分割</td><td>逐像素类别</td><td>IoU、F1</td><td>量出面积、宽度与位置</td></tr></tbody></table></div><figcaption class="evs-caption">三类常见任务的输出形式与工程含义。指标只是参考，最终还要看漏检与误检的代价。</figcaption></figure>
+<aside class="evs-callout evs-callout--warn" data-block-id="b9"><div class="evs-callout-head"><svg class="evs-icon " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg><span>模型输出不是工程结论</span></div><div class="evs-callout-body" data-edit="text">置信度 0.9 只说明“模型很确定”，不说明“现场确实如此”。检测结果必须与人工复核、量测尺度和规范阈值配合使用。</div></aside>
+<figure class="evs-figure evs-figure--wide evs-placeholder" data-block-id="b10"><div class="evs-placeholder-frame"><img src="assets/img/ai-tasks.svg" alt="分类、检测与分割结果对比示意图" loading="lazy"><div class="evs-placeholder-tag">交互实验待开发</div></div><div class="evs-placeholder-meta"><strong>DetectionViewer：分类、检测与分割结果对照</strong><span>下一版将提供真实工程影像上的三类结果切换，并支持调整置信度阈值，直接观察漏检与误检如何此消彼长。</span></div></figure>
+<p class="evs-p" data-block-id="b11" data-edit="text">无论用规则还是用模型，输出都停留在二维图像上。要回答“这个缺陷在构件的哪个位置”，还需要第三个维度——这正是下一节的内容。</p>
+<nav class="article-nav" aria-label="页脚翻页"><a class="prev" href="04-camera-model.html"><span>上一页</span><strong>从像素到实际尺寸</strong></a><a class="next" href="06-reconstruction.html"><span>下一页</span><strong>从二维图像到三维世界</strong></a></nav>
+<footer class="footer"><span>第0章 工程视觉绪论 · 工程视觉课程组</span><span>EngineeringVisionStudio 导出 · v0.1.0</span></footer>
+</main>
+<script src="runtime/reader.js" defer></script>
+</body>
+</html>

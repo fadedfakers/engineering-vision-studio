@@ -1,0 +1,475 @@
+/* ==========================================================================
+   image-pixel-lab/lab.css — 「图像像素实验」组件私有样式
+   只追加本组件需要的规则，颜色 / 字号 / 控件一律复用 shared/theme.css 的
+   --evs-* 变量与 .evs-* 工具类，保证编辑器、阅读端、导出包外观一致。
+   ========================================================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- 头部 ---------- */
+.ipl-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.ipl-headtext {
+  min-width: 0;
+}
+
+.ipl-head .evs-title {
+  margin: 0;
+}
+
+.ipl-head .evs-sub {
+  margin: 3px 0 0;
+}
+
+.ipl-head .evs-chip {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+/* ---------- 栅格：< 720 单列；720+ 影像 + 观察栏；960+ 影像 + 两栏观察 ---------- */
+.ipl-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.ipl-main {
+  min-width: 0;
+}
+
+.ipl-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+  align-content: start;
+}
+
+@media (min-width: 720px) {
+  .ipl-layout {
+    grid-template-columns: minmax(0, 1fr) 268px;
+  }
+}
+
+@media (min-width: 960px) {
+  .ipl-layout {
+    grid-template-columns: minmax(0, 1fr) 244px 250px;
+  }
+
+  .ipl-main {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  /* 两栏观察区：读数 + 直方图在第二栏，放大镜独占第三栏 */
+  .ipl-side {
+    display: contents;
+  }
+
+  .ipl-readout-card {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ipl-hist-card {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .ipl-loupe-card {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* ---------- 影像视图 ---------- */
+.ipl-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 120px;
+  background: #fff;
+  border: 1px solid var(--evs-line-strong);
+  border-radius: var(--evs-radius);
+  overflow: hidden;
+}
+
+.ipl-canvas {
+  display: block;
+  max-width: 100%;
+  cursor: crosshair;
+  background: var(--evs-panel-2);
+  touch-action: none;
+  outline: none;
+}
+
+.ipl-canvas:focus-visible {
+  outline: 2px solid var(--evs-brand);
+  outline-offset: -3px;
+  border-radius: 2px;
+}
+
+.ipl-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px;
+  text-align: center;
+  background: rgba(247, 248, 250, 0.95);
+}
+
+.ipl-emptytitle {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--evs-ink);
+}
+
+.ipl-emptytext {
+  margin: 0 0 4px;
+  max-width: 34em;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--evs-muted);
+}
+
+.ipl-stagehint {
+  margin: 8px 2px 0;
+  font-size: 11.8px;
+  line-height: 1.55;
+  color: var(--evs-muted);
+}
+
+.ipl-stagehint kbd {
+  display: inline-block;
+  min-width: 15px;
+  padding: 0 4px;
+  margin: 0 1px;
+  font-family: var(--evs-mono);
+  font-size: 10.5px;
+  line-height: 15px;
+  text-align: center;
+  color: var(--evs-text);
+  background: #fff;
+  border: 1px solid var(--evs-line-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}
+
+.ipl-keys {
+  white-space: nowrap;
+}
+
+/* ---------- 控制区 ---------- */
+.ipl-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px 14px;
+  margin-top: 10px;
+  padding: 10px 12px 12px;
+  background: var(--evs-panel);
+  border: 1px solid var(--evs-line);
+  border-radius: var(--evs-radius);
+}
+
+.ipl-field {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  min-width: 0;
+}
+
+.ipl-field--switches {
+  gap: 6px;
+}
+
+.ipl-field--reset {
+  align-content: end;
+}
+
+.ipl-field .evs-label {
+  align-items: baseline;
+}
+
+.ipl-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -3px;
+  font-family: var(--evs-mono);
+  font-size: 10.5px;
+  color: var(--evs-muted);
+}
+
+.ipl-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--evs-text);
+  cursor: pointer;
+}
+
+.ipl-check input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--evs-brand);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.ipl-check input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--evs-brand);
+  outline-offset: 2px;
+}
+
+.ipl-reset {
+  justify-self: start;
+}
+
+/* ---------- 观察面板卡片 ---------- */
+.ipl-card {
+  min-width: 0;
+  padding: 9px 11px 11px;
+  background: #fff;
+  border: 1px solid var(--evs-line);
+  border-radius: var(--evs-radius);
+}
+
+.ipl-cardtitle {
+  margin: 0 0 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--evs-muted);
+}
+
+/* 像素读数 */
+.ipl-readout {
+  display: grid;
+  gap: 0;
+}
+
+.ipl-rd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px dashed var(--evs-line);
+}
+
+.ipl-rd:last-child {
+  border-bottom: 0;
+}
+
+.ipl-rdk {
+  flex: 0 1 auto;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--evs-muted);
+}
+
+.ipl-formula {
+  font-family: var(--evs-mono);
+  font-size: 10px;
+  color: var(--evs-muted);
+}
+
+.ipl-rdv {
+  flex: 0 0 auto;
+  font-family: var(--evs-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--evs-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ipl-rgb {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ipl-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.ipl-dot--r {
+  background: #cf4b3c;
+}
+
+.ipl-dot--g {
+  background: #3f8f4a;
+}
+
+.ipl-dot--b {
+  background: #3563a8;
+}
+
+.ipl-hexrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ipl-swatch {
+  display: inline-block;
+  width: 32px;
+  height: 15px;
+  border-radius: 3px;
+  border: 1px solid var(--evs-line-strong);
+  background: var(--evs-panel-2);
+}
+
+.ipl-sizenote {
+  margin: 8px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid var(--evs-line);
+  font-family: var(--evs-mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--evs-text);
+}
+
+.ipl-jump {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.ipl-jump label {
+  display: grid;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--evs-muted);
+}
+
+.ipl-jump input {
+  width: 100%;
+  padding: 3px 6px;
+  font-family: var(--evs-mono);
+  font-size: 12px;
+}
+
+/* 放大镜 */
+.ipl-loupewrap {
+  display: flex;
+  justify-content: center;
+}
+
+.ipl-loupe {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--evs-line);
+  border-radius: 5px;
+  background: var(--evs-panel-2);
+}
+
+.ipl-loupecap {
+  margin: 7px 0 0;
+  font-family: var(--evs-mono);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--evs-text);
+  text-align: center;
+}
+
+.ipl-loupehint {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #7a4a12;
+  text-align: center;
+}
+
+/* 亮度直方图 */
+.ipl-histwrap {
+  width: 100%;
+  min-width: 0;
+}
+
+.ipl-hist {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--evs-line);
+  border-radius: 5px;
+  background: #fbfcfd;
+}
+
+.ipl-histcap {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--evs-muted);
+  text-align: center;
+}
+
+/* ---------- 教学说明（固定两行） ---------- */
+.ipl-notes {
+  margin-top: 12px;
+  padding: 8px 12px 9px;
+  background: var(--evs-panel);
+  border: 1px solid var(--evs-line);
+  border-left: 3px solid var(--evs-brand);
+  border-radius: var(--evs-radius-sm);
+}
+
+.ipl-notes p {
+  margin: 0;
+  font-size: 12.4px;
+  line-height: 1.6;
+  color: var(--evs-text);
+}
+
+.ipl-notes p + p {
+  margin-top: 2px;
+}
+
+.ipl-notes strong {
+  color: var(--evs-brand);
+}
+
+/* ---------- 窄屏：控件单列，读数栏与放大镜保持可读 ---------- */
+@media (max-width: 719px) {
+  .ipl-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ipl-field--reset {
+    justify-items: stretch;
+  }
+
+  .ipl-reset {
+    justify-self: stretch;
+  }
+
+  .ipl-stagehint {
+    font-size: 11.5px;
+  }
+}

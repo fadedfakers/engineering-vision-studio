@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从二维图像到三维世界 · 第0章 工程视觉绪论</title>
+<meta name="description" content="视差里藏着深度：多视角影像经过特征匹配、平差与稠密化，变成点云与模型。">
+<meta name="generator" content="EngineeringVisionStudio 0.1.0">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="runtime/reader.css">
+</head>
+<body id="top" data-page-id="p-06">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header"><a class="brand" href="index.html">第0章 工程视觉绪论 <small>第0章 工程视觉绪论</small></a><span class="header-spacer"></span><span class="page-count">06 / 08</span><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc">目录</button><nav class="header-nav" aria-label="翻页"><a href="05-processing-to-ai.html">← 上一页</a><a href="07-digital-twin.html">下一页 →</a></nav></header><nav class="toc" id="toc" data-open="false" aria-label="全书目录"><p class="toc-heading">第0章 工程视觉绪论 · 第0章 工程视觉绪论</p><div class="toc-grid"><a class="toc-item" href="01-new-eyes.html"><span class="num">01</span><span>当工程师拥有一双新的眼睛</span></a><a class="toc-item" href="02-what-it-does.html"><span class="num">02</span><span>工程视觉可以做什么</span></a><a class="toc-item" href="03-pixels.html"><span class="num">03</span><span>一张照片里包含什么</span></a><a class="toc-item" href="04-camera-model.html"><span class="num">04</span><span>从像素到实际尺寸</span></a><a class="toc-item" href="05-processing-to-ai.html"><span class="num">05</span><span>从图像处理到AI</span></a><a class="toc-item" href="06-reconstruction.html" aria-current="page"><span class="num">06</span><span>从二维图像到三维世界</span></a><a class="toc-item" href="07-digital-twin.html"><span class="num">07</span><span>从三维重建到工程运维</span></a><a class="toc-item" href="08-knowledge-map.html"><span class="num">08</span><span>工程视觉知识地图</span></a></div><div class="toc-sub" data-page-outline></div></nav>
+<main class="article" id="main">
+<p class="eyebrow">第0章 工程视觉绪论 · 第 6 节</p>
+<header class="article-header">
+<h1>从二维图像到三维世界</h1>
+<p class="lede">视差里藏着深度：多视角影像经过特征匹配、平差与稠密化，变成点云与模型。</p>
+</header>
+<div class="page-meta"><span>更新于 2026-03-18</span><span>阅读约 2 分钟</span><span>图文小节</span></div>
+<p class="evs-p" data-block-id="b1" data-edit="text">一张照片把三维世界压成了一个平面，深度信息在投影中丢失了。但如果从两个不同位置看同一个物体，近处的点在画面中移动得更多，远处的点移动得更少——这种“错位”就是深度。</p>
+<h2 class="evs-heading" id="h-b2" data-block-id="b2" data-edit="text">视差：深度藏在错位里</h2>
+<p class="evs-p" data-block-id="b3" data-edit="text">把两个相机的位置差记为基线 B，同一个点在两幅影像上的横坐标差记为视差 d，那么深度与视差成反比。这个关系和人的双眼一致：闭上一只眼睛，就难以判断远近。</p>
+<figure class="evs-formula" data-block-id="b4"><div class="evs-formula-body"><span class="evs-formula-math">Z = <span class="evs-frac"><span class="evs-frac-num">f · B</span><span class="evs-frac-den">d</span></span></span><span class="evs-formula-number">(3)</span></div><figcaption class="evs-caption">视差与深度：B 为基线，d 为视差，f 为焦距。视差越小，深度越大，误差也越大。</figcaption></figure>
+<figure class="evs-figure evs-figure--full evs-align-center" data-block-id="b5"><img src="assets/img/pointcloud.svg" alt="两个相机位姿与三角交会得到的稀疏点云示意" loading="lazy" decoding="async"><figcaption class="evs-caption">两台相机、一条基线、一组同名点：三角交会得到三维坐标。位姿越准，点云越稳。</figcaption></figure>
+<h2 class="evs-heading" id="h-b6" data-block-id="b6" data-edit="text">从照片到模型：一条流水线</h2>
+<div class="evs-figure evs-figure--wide" data-block-id="b7"><ol class="evs-flow evs-flow--h"><li class="evs-flow-step"><span class="evs-flow-index">1</span><span class="evs-flow-body"><strong>采集</strong><span class="evs-flow-text">多视角、高重叠、稳定曝光</span></span></li><li class="evs-flow-step"><span class="evs-flow-index">2</span><span class="evs-flow-body"><strong>特征匹配</strong><span class="evs-flow-text">提取同名点并剔除误匹配</span></span></li><li class="evs-flow-step"><span class="evs-flow-index">3</span><span class="evs-flow-body"><strong>运动恢复结构</strong><span class="evs-flow-text">解出相机位姿与稀疏点云</span></span></li><li class="evs-flow-step"><span class="evs-flow-index">4</span><span class="evs-flow-body"><strong>稠密重建</strong><span class="evs-flow-text">多视图立体得到稠密点云</span></span></li><li class="evs-flow-step"><span class="evs-flow-index">5</span><span class="evs-flow-body"><strong>网格与纹理</strong><span class="evs-flow-text">生成可量测、可浏览的模型</span></span></li></ol><figcaption class="evs-caption">摄影测量的典型流程。每一步的输出都是下一步的输入，误差会逐级传递。</figcaption></div>
+<p class="evs-p" data-block-id="b8" data-edit="text">整个过程的核心约束是<strong>重叠</strong>：相邻影像之间必须有足够的共同视野和纹理，算法才能找到同名点。光滑的混凝土、反光的玻璃、移动的行人，都会让这个前提失效。</p>
+<aside class="evs-callout evs-callout--info" data-block-id="b9"><div class="evs-callout-head"><svg class="evs-icon " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M17 7h2v13H8"/></svg><span>为什么重建成果都要交代尺度</span></div><div class="evs-callout-body" data-edit="text">纯影像重建得到的是“相似变换”下的模型：形状对，尺寸可能差一个比例。要么在场景里放标尺或标靶，要么用全站仪测几个控制点，才能把模型变回真实尺度。</div></aside>
+<figure class="evs-figure evs-figure--wide evs-placeholder" data-block-id="b10"><div class="evs-placeholder-frame"><img src="assets/img/pointcloud.svg" alt="点云与相机位姿示意图" loading="lazy"><div class="evs-placeholder-tag">交互实验待开发</div></div><div class="evs-placeholder-meta"><strong>ReconstructionViewer：多视角照片、相机位姿与点云浏览</strong><span>下一版将提供可旋转浏览的点云与网格，叠加相机位姿与覆盖范围，帮助理解“哪几张照片支撑了这块模型”。</span></div></figure>
+<aside class="evs-callout evs-callout--warn" data-block-id="b11"><div class="evs-callout-head"><svg class="evs-icon " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg><span>重建模型的三个边界</span></div><div class="evs-callout-body" data-edit="text">弱纹理区域会出现空洞；动态物体会留下“鬼影”；精度随距离和入射角下降。模型看起来漂亮，不代表可以直接用于量测。</div></aside>
+<p class="evs-p" data-block-id="b12" data-edit="text">到这里，我们有了三维模型。但工程关心的不是“有一个漂亮的模型”，而是模型能否承载缺陷、监测与运维决策——这是最后一节。</p>
+<nav class="article-nav" aria-label="页脚翻页"><a class="prev" href="05-processing-to-ai.html"><span>上一页</span><strong>从图像处理到AI</strong></a><a class="next" href="07-digital-twin.html"><span>下一页</span><strong>从三维重建到工程运维</strong></a></nav>
+<footer class="footer"><span>第0章 工程视觉绪论 · 工程视觉课程组</span><span>EngineeringVisionStudio 导出 · v0.1.0</span></footer>
+</main>
+<script src="runtime/reader.js" defer></script>
+</body>
+</html>

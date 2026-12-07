@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="工程视觉知识地图：基础、技术、应用三层关系">
+  <defs>
+    <linearGradient id="km-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfcfd"/>
+      <stop offset="1" stop-color="#eef2f6"/>
+    </linearGradient>
+    <marker id="km-arrow" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto">
+      <path d="M0 0 L9 4 L0 8 Z" fill="#8ea2b4"/>
+    </marker>
+    <filter id="km-shadow"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#8ea2b4" flood-opacity="0.22"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#km-bg)"/>
+
+  <g font-family="Inter, 'Noto Sans SC', sans-serif">
+    <text x="80" y="86" font-size="30" fill="#1f2731">工程视觉知识地图</text>
+    <text x="80" y="122" font-size="18" fill="#6b7683">基础原理 → 技术能力 → 工程应用，三层互相支撑</text>
+  </g>
+
+  <g opacity="0.8">
+    <rect x="80" y="160" width="380" height="750" rx="16" fill="#eaf1f6"/>
+    <rect x="610" y="160" width="380" height="750" rx="16" fill="#eef4f1"/>
+    <rect x="1140" y="160" width="380" height="750" rx="16" fill="#f6f1ea"/>
+    <g font-family="Inter, 'Noto Sans SC', sans-serif" font-size="20">
+      <text x="110" y="204" fill="#1f5f8b">基础：光与几何</text>
+      <text x="640" y="204" fill="#2a8f86">技术：从信号到理解</text>
+      <text x="1170" y="204" fill="#a3682a">应用：工程决策</text>
+    </g>
+  </g>
+
+  <g font-family="Inter, 'Noto Sans SC', sans-serif" font-size="17" fill="#26303b" filter="url(#km-shadow)">
+    <g>
+      <rect x="110" y="240" width="320" height="76" rx="10" fill="#fff"/>
+      <text x="132" y="272">光线与成像</text><text x="132" y="298" font-size="14" fill="#7b8794">小孔模型、焦距、视场</text>
+      <rect x="110" y="336" width="320" height="76" rx="10" fill="#fff"/>
+      <text x="132" y="368">像素与采样</text><text x="132" y="394" font-size="14" fill="#7b8794">离散化、分辨率、噪声</text>
+      <rect x="110" y="432" width="320" height="76" rx="10" fill="#fff"/>
+      <text x="132" y="464">几何变换</text><text x="132" y="490" font-size="14" fill="#7b8794">标定、单应、极几何</text>
+      <rect x="110" y="528" width="320" height="76" rx="10" fill="#fff"/>
+      <text x="132" y="560">误差与不确定度</text><text x="132" y="586" font-size="14" fill="#7b8794">精度、重复性、边界条件</text>
+      <rect x="110" y="624" width="320" height="76" rx="10" fill="#fff"/>
+      <text x="132" y="656">数据与标注</text><text x="132" y="682" font-size="14" fill="#7b8794">样本、标签、评估指标</text>
+    </g>
+    <g>
+      <rect x="640" y="240" width="320" height="76" rx="10" fill="#fff"/>
+      <text x="662" y="272">图像处理</text><text x="662" y="298" font-size="14" fill="#7b8794">滤波、增强、形态学</text>
+      <rect x="640" y="336" width="320" height="76" rx="10" fill="#fff"/>
+      <text x="662" y="368">特征与匹配</text><text x="662" y="394" font-size="14" fill="#7b8794">角点、描述子、鲁棒估计</text>
+      <rect x="640" y="432" width="320" height="76" rx="10" fill="#fff"/>
+      <text x="662" y="464">分类与检测</text><text x="662" y="490" font-size="14" fill="#7b8794">CNN、框回归、分割</text>
+      <rect x="640" y="528" width="320" height="76" rx="10" fill="#fff"/>
+      <text x="662" y="560">摄影测量与重建</text><text x="662" y="586" font-size="14" fill="#7b8794">SfM、MVS、点云、网格</text>
+      <rect x="640" y="624" width="320" height="76" rx="10" fill="#fff"/>
+      <text x="662" y="656">三维表达与渲染</text><text x="662" y="682" font-size="14" fill="#7b8794">3DGS、纹理、可视化</text>
+    </g>
+    <g>
+      <rect x="1170" y="240" width="320" height="76" rx="10" fill="#fff"/>
+      <text x="1192" y="272">质量检测</text><text x="1192" y="298" font-size="14" fill="#7b8794">裂缝、剥落、锈蚀</text>
+      <rect x="1170" y="336" width="320" height="76" rx="10" fill="#fff"/>
+      <text x="1192" y="368">尺寸测量</text><text x="1192" y="394" font-size="14" fill="#7b8794">构件尺寸、变形、平整度</text>
+      <rect x="1170" y="432" width="320" height="76" rx="10" fill="#fff"/>
+      <text x="1192" y="464">施工监控</text><text x="1192" y="490" font-size="14" fill="#7b8794">进度、姿态、安全</text>
+      <rect x="1170" y="528" width="320" height="76" rx="10" fill="#fff"/>
+      <text x="1192" y="560">健康监测</text><text x="1192" y="586" font-size="14" fill="#7b8794">长期沉降、振动、病害演化</text>
+      <rect x="1170" y="624" width="320" height="76" rx="10" fill="#fff"/>
+      <text x="1192" y="656">数字孪生与运维</text><text x="1192" y="682" font-size="14" fill="#7b8794">模型、数据、决策闭环</text>
+    </g>
+  </g>
+
+  <g stroke="#8ea2b4" stroke-width="2.4" fill="none" marker-end="url(#km-arrow)" opacity="0.9">
+    <path d="M440 280 H620"/>
+    <path d="M440 372 H620"/>
+    <path d="M440 470 H620"/>
+    <path d="M440 566 H620"/>
+    <path d="M440 662 H620"/>
+    <path d="M970 280 H1150"/>
+    <path d="M970 372 H1150"/>
+    <path d="M970 470 H1150"/>
+    <path d="M970 566 H1150"/>
+    <path d="M970 662 H1150"/>
+  </g>
+
+  <g stroke="#b9c6d2" stroke-width="1.6" stroke-dasharray="6 6" fill="none">
+    <path d="M270 724 V800 H1420"/>
+    <path d="M790 724 V820 H1420"/>
+    <path d="M1310 724 V800"/>
+  </g>
+  <g>
+    <rect x="560" y="856" width="480" height="56" rx="28" fill="#1f5f8b"/>
+    <text x="588" y="892" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="20" fill="#fff">共同目标：让工程现场被可靠地"看见、量准、解释"</text>
+  </g>
+</svg>

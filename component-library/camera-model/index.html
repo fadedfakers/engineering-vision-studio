@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>针孔相机成像 · CameraModel</title>
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <div class="evs-shell cm-shell">
+      <header class="cm-head">
+        <h1 class="evs-title">针孔相机成像</h1>
+        <p class="evs-sub">拖动空间目标点、调节焦距与物距，观察小孔成像如何在像平面与像素阵列上落点。</p>
+      </header>
+
+      <div class="cm-layout">
+        <aside class="cm-controls" aria-label="参数控制">
+          <div class="cm-field evs-field">
+            <label class="evs-label" for="cm-focal">
+              <span>焦距 f（mm）</span>
+              <span class="evs-value" id="cm-focal-out" aria-live="polite">35</span>
+            </label>
+            <input id="cm-focal" data-param="focal" type="range" min="8" max="120" step="1" value="35" />
+          </div>
+
+          <div class="cm-field evs-field">
+            <label class="evs-label" for="cm-pixelPitch">
+              <span>像元尺寸（μm）</span>
+              <span class="evs-value" id="cm-pixelPitch-out" aria-live="polite">3.45</span>
+            </label>
+            <input
+              id="cm-pixelPitch"
+              data-param="pixelPitch"
+              type="range"
+              min="1.4"
+              max="9"
+              step="0.05"
+              value="3.45"
+            />
+          </div>
+
+          <div class="cm-field evs-field">
+            <label class="evs-label" for="cm-distance">
+              <span>物距 Z（mm）</span>
+              <span class="evs-value" id="cm-distance-out" aria-live="polite">4000</span>
+            </label>
+            <input
+              id="cm-distance"
+              data-param="distance"
+              type="range"
+              min="500"
+              max="20000"
+              step="100"
+              value="4000"
+            />
+          </div>
+
+          <div class="cm-field evs-field">
+            <label class="evs-label" for="cm-objectHeight">
+              <span>目标高度 h（mm）</span>
+              <span class="evs-value" id="cm-objectHeight-out" aria-live="polite">1200</span>
+            </label>
+            <input
+              id="cm-objectHeight"
+              data-param="objectHeight"
+              type="range"
+              min="100"
+              max="4000"
+              step="50"
+              value="1200"
+            />
+          </div>
+
+          <div class="cm-field evs-field">
+            <span class="evs-label">光路</span>
+            <button type="button" class="evs-btn cm-toggle" id="cm-rays" aria-pressed="true">
+              <span>显示光线</span>
+              <span class="cm-toggle-state" id="cm-rays-state">开</span>
+            </button>
+          </div>
+
+          <button type="button" class="evs-btn cm-reset" id="cm-reset">恢复默认</button>
+
+          <div class="cm-hints">
+            <p class="evs-hint"><strong>操作</strong>：拖动空间目标点或滑块，改变焦距、物距与像元尺寸。</p>
+            <p class="evs-hint"><strong>观察</strong>：物距增加、焦距减小时像变小；像元越细，同样大小的像占的像素越多。</p>
+          </div>
+        </aside>
+
+        <div class="cm-stage">
+          <p class="evs-fallback cm-notice" id="cm-notice" role="status" hidden>
+            <span id="cm-notice-text">参数说明</span>
+            <button type="button" class="evs-btn" id="cm-reset-2">恢复默认</button>
+          </p>
+
+          <section class="cm-figure" aria-labelledby="cm-fig1-title">
+            <div class="cm-figure-head">
+              <h2 class="cm-figure-title" id="cm-fig1-title">光路示意图</h2>
+              <span class="cm-figure-note">示意，不按比例</span>
+            </div>
+            <div class="cm-svg-wrap" id="cm-ray-wrap">
+              <svg
+                id="cm-ray-svg"
+                role="group"
+                aria-label="针孔相机光路示意图：像平面在左、目标在右，光线经光心 O 后在像平面上成倒立像"
+              ></svg>
+            </div>
+            <p class="cm-caption">
+              拖动目标顶部的橙色圆点可改变目标高度；横向拖动橙色目标线可改变物距；用 Tab 聚焦这些控件后可用方向键微调。
+            </p>
+          </section>
+
+          <section class="cm-figure" aria-labelledby="cm-fig2-title">
+            <div class="cm-figure-head">
+              <h2 class="cm-figure-title" id="cm-fig2-title">像平面像素视图</h2>
+              <span class="cm-figure-note" id="cm-px-note">每格 ≈ 200 px</span>
+            </div>
+            <div class="cm-svg-wrap" id="cm-px-wrap">
+              <svg id="cm-px-svg" role="img" aria-label="传感器像素阵列与目标影像在该阵列上占据的像素高度"></svg>
+            </div>
+            <p class="cm-warn" id="cm-px-warn" hidden></p>
+            <p class="cm-caption" id="cm-px-caption"></p>
+          </section>
+
+          <section class="cm-figure" aria-labelledby="cm-fig3-title">
+            <div class="cm-figure-head">
+              <h2 class="cm-figure-title" id="cm-fig3-title">读数</h2>
+              <span class="cm-figure-note">公式与数值同源</span>
+            </div>
+            <div class="cm-cards">
+              <div class="cm-card">
+                <div class="cm-card-label">像高 y′</div>
+                <div class="cm-card-value"><span id="cm-v-ymm">10.50</span><small>mm</small></div>
+                <div class="cm-card-hint" id="cm-h-ymm">y′ = f·h / Z</div>
+              </div>
+              <div class="cm-card">
+                <div class="cm-card-label">像高（像素）</div>
+                <div class="cm-card-value"><span id="cm-v-ypx">3043.5</span><small>px</small></div>
+                <div class="cm-card-hint" id="cm-h-ypx">px = y′ / 像元</div>
+              </div>
+              <div class="cm-card">
+                <div class="cm-card-label">地面采样距离 GSD</div>
+                <div class="cm-card-value"><span id="cm-v-gsd">0.394</span><small>mm/px</small></div>
+                <div class="cm-card-hint" id="cm-h-gsd">GSD = 像元 · Z / f</div>
+              </div>
+              <div class="cm-card">
+                <div class="cm-card-label">视场角 FOV（水平 / 垂直）</div>
+                <div class="cm-card-value"><span id="cm-v-fov">37.1° / 25.1°</span></div>
+                <div class="cm-card-hint">按 APS-C 传感器 23.5 mm × 15.6 mm 假设，只与焦距有关</div>
+              </div>
+              <div class="cm-card">
+                <div class="cm-card-label">反算：300 px 对应实际高度</div>
+                <div class="cm-card-value"><span id="cm-v-back">118.29</span><small>mm</small></div>
+                <div class="cm-card-hint" id="cm-h-back">300 px × GSD</div>
+              </div>
+            </div>
+
+            <p class="cm-formula">
+              <span>y′ = f·h / Z</span>
+              <span>px = y′ / 像元</span>
+              <span>GSD = 像元 · Z / f</span>
+            </p>
+          </section>
+
+          <div class="evs-fallback" data-evs-error hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../shared/theme.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

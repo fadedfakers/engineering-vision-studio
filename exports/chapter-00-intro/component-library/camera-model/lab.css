@@ -1,0 +1,486 @@
+/* ==========================================================================
+   CameraModel（针孔相机成像）私有样式
+   只补充布局与图形外观，颜色一律取 shared/theme.css 的 --evs-* 变量。
+   ========================================================================== */
+
+.cm-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.cm-head {
+  margin-bottom: 12px;
+}
+
+/* ---------- 总体布局：≥720px 左右分栏，<720px 上下堆叠 ---------- */
+.cm-layout {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 719px) {
+  .cm-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 左侧控制列 ---------- */
+.cm-controls {
+  min-width: 0;
+  padding: 12px 12px 14px;
+  background: var(--evs-panel);
+  border: 1px solid var(--evs-line);
+  border-radius: var(--evs-radius);
+}
+
+.cm-field {
+  margin-bottom: 6px;
+}
+
+.cm-field .evs-label {
+  align-items: baseline;
+}
+
+.cm-field input[type='range'] {
+  margin-top: 2px;
+}
+
+.cm-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.cm-toggle-state {
+  font-family: var(--evs-mono);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--evs-muted);
+}
+
+.cm-toggle[aria-pressed='true'] .cm-toggle-state {
+  color: var(--evs-brand);
+}
+
+.cm-reset {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.cm-hints {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--evs-line-strong);
+}
+
+.cm-hints .evs-hint {
+  margin: 0 0 8px;
+}
+
+.cm-hints .evs-hint:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 右侧图区 ---------- */
+.cm-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cm-figure {
+  min-width: 0;
+  padding: 10px 12px 10px;
+  background: var(--evs-bg);
+  border: 1px solid var(--evs-line);
+  border-radius: var(--evs-radius);
+}
+
+.cm-figure-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.cm-figure-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--evs-ink);
+  letter-spacing: 0.02em;
+}
+
+.cm-figure-note {
+  flex: none;
+  font-family: var(--evs-mono);
+  font-size: 11px;
+  color: var(--evs-muted);
+  white-space: nowrap;
+}
+
+.cm-caption {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--evs-muted);
+}
+
+.cm-warn {
+  margin: 6px 0 0;
+  padding: 5px 8px;
+  border-radius: var(--evs-radius-sm);
+  background: var(--evs-accent-soft);
+  border: 1px solid #f0d9bd;
+  color: #7a4a12;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.cm-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+}
+
+.cm-notice[hidden] {
+  display: none;
+}
+
+.cm-notice .evs-btn {
+  flex: none;
+  background: #fff;
+  color: var(--evs-text);
+}
+
+/* ---------- SVG 画布 ---------- */
+.cm-svg-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.cm-svg-wrap > svg {
+  display: block;
+  width: 100%;
+  height: 320px;
+  touch-action: none;
+}
+
+#cm-px-wrap > svg {
+  height: 250px;
+  touch-action: auto;
+}
+
+@media (max-width: 719px) {
+  .cm-svg-wrap > svg {
+    height: 340px;
+  }
+  #cm-px-wrap > svg {
+    height: 370px;
+  }
+}
+
+.cm-svg text {
+  font-family: var(--evs-font);
+  font-size: 11.5px;
+  fill: var(--evs-text);
+}
+
+/* 说明性文字统一描白边，压在细线上也能读清 */
+.cm-halo {
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3.2px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.cm-label {
+  font-size: 11.5px;
+  fill: var(--evs-text);
+}
+
+.cm-label--mono {
+  font-family: var(--evs-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--evs-ink);
+}
+
+.cm-label--muted {
+  font-size: 10.5px;
+  fill: var(--evs-muted);
+}
+
+.cm-label--strong {
+  font-weight: 600;
+  fill: var(--evs-ink);
+}
+
+/* 几何图元 */
+.cm-axis {
+  stroke: var(--evs-line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+
+.cm-image-plane {
+  stroke: var(--evs-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cm-aperture {
+  stroke: var(--evs-ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.cm-aperture-dot {
+  fill: var(--evs-ink);
+}
+
+.cm-object {
+  stroke: var(--evs-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.cm-object-tick {
+  stroke: var(--evs-accent);
+  stroke-width: 1.2;
+  opacity: 0.75;
+}
+
+.cm-image {
+  stroke: var(--evs-teal);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.cm-image-cap {
+  stroke: var(--evs-teal);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cm-ray {
+  stroke: var(--evs-brand);
+  stroke-width: 1.5;
+  fill: none;
+  opacity: 0.9;
+}
+
+.cm-ray-axis {
+  stroke: var(--evs-brand);
+  stroke-width: 1.5;
+  opacity: 0.9;
+}
+
+.cm-arrow-head {
+  fill: var(--evs-brand);
+}
+
+.cm-dim {
+  stroke: var(--evs-muted);
+  stroke-width: 1;
+}
+
+.cm-dim-witness {
+  stroke: var(--evs-line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.cm-dim-head {
+  fill: var(--evs-muted);
+}
+
+.cm-hit {
+  fill: transparent;
+}
+
+/* 拖动手柄 */
+.cm-handle {
+  cursor: grab;
+  outline: none;
+}
+
+.cm-handle:focus-visible {
+  outline: none;
+}
+
+.cm-handle.is-dim {
+  cursor: ew-resize;
+}
+
+.cm-handle.is-height {
+  cursor: ns-resize;
+}
+
+.cm-handle:focus-visible .cm-handle-ring,
+.cm-handle.is-active .cm-handle-ring {
+  stroke: var(--evs-brand);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+  opacity: 1;
+}
+
+.cm-handle-ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2;
+  opacity: 0;
+}
+
+.cm-knob {
+  fill: #fff;
+  stroke: var(--evs-accent);
+  stroke-width: 2.4;
+}
+
+.is-dragging .cm-knob {
+  fill: var(--evs-accent-soft);
+}
+
+/* 像素视图 */
+.cm-sensor-bg {
+  fill: var(--evs-panel-2);
+}
+
+.cm-sensor-frame {
+  fill: none;
+  stroke: var(--evs-ink);
+  stroke-width: 1.6;
+}
+
+.cm-cell {
+  stroke: var(--evs-line-strong);
+  stroke-width: 0.8;
+}
+
+.cm-band {
+  fill: var(--evs-teal-soft);
+  stroke: var(--evs-teal);
+  stroke-width: 1.6;
+}
+
+.cm-band-center {
+  stroke: var(--evs-teal);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.8;
+}
+
+.cm-clip {
+  stroke: var(--evs-danger);
+  stroke-width: 1.4;
+  stroke-dasharray: 6 4;
+}
+
+.cm-inset-bg {
+  fill: #fff;
+  stroke: var(--evs-line);
+  stroke-width: 1;
+}
+
+.cm-px-cell {
+  fill: var(--evs-panel);
+  stroke: var(--evs-line-strong);
+  stroke-width: 1;
+}
+
+.cm-px-cell--on {
+  fill: var(--evs-brand-soft);
+  stroke: var(--evs-brand);
+}
+
+.cm-bracket {
+  stroke: var(--evs-muted);
+  stroke-width: 1;
+  fill: none;
+}
+
+/* ---------- 读数卡片 ---------- */
+.cm-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.cm-card {
+  min-width: 0;
+  padding: 7px 10px 8px;
+  background: var(--evs-panel);
+  border: 1px solid var(--evs-line);
+  border-radius: var(--evs-radius-sm);
+}
+
+.cm-card-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--evs-muted);
+  letter-spacing: 0.02em;
+}
+
+.cm-card-value {
+  font-family: var(--evs-mono);
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--evs-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cm-card-value small {
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--evs-muted);
+}
+
+.cm-card-hint {
+  margin-top: 2px;
+  font-family: var(--evs-mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--evs-muted);
+}
+
+/* ---------- 公式条 ---------- */
+.cm-formula {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 10px 0 0;
+  padding: 7px 10px;
+  background: var(--evs-panel-2);
+  border: 1px dashed var(--evs-line-strong);
+  border-radius: var(--evs-radius-sm);
+  font-family: var(--evs-mono);
+  font-size: 12.5px;
+  color: var(--evs-text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 719px) {
+  .cm-figure {
+    padding: 9px 9px 9px;
+  }
+  .cm-card-value {
+    font-size: 17px;
+  }
+}

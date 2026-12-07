@@ -1,0 +1,193 @@
+/* ==========================================================================
+   EVS 组件库共享主题（component-library/shared/theme.css）
+   组件开发者只使用这里的变量，不要写死颜色，保证阅读端、编辑器、导出包一致。
+   ========================================================================== */
+:root {
+  --evs-bg: #ffffff;
+  --evs-panel: #f7f8fa;
+  --evs-panel-2: #eef1f5;
+  --evs-ink: #1b2430;
+  --evs-text: #2b3642;
+  --evs-muted: #6b7785;
+  --evs-line: #dfe4ea;
+  --evs-line-strong: #c6ced7;
+  --evs-brand: #1f5f8b;
+  --evs-brand-soft: #e8f1f7;
+  --evs-accent: #d98324;
+  --evs-accent-soft: #fbf1e5;
+  --evs-teal: #2a8f86;
+  --evs-teal-soft: #e7f4f2;
+  --evs-danger: #c0392b;
+  --evs-radius: 10px;
+  --evs-radius-sm: 6px;
+  --evs-font: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --evs-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Consolas, 'Courier New', monospace;
+  --evs-shadow: 0 1px 2px rgba(20, 30, 45, 0.06), 0 10px 24px rgba(20, 30, 45, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--evs-text);
+  font-family: var(--evs-font);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.evs-shell {
+  padding: 14px;
+}
+
+.evs-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--evs-ink);
+  letter-spacing: 0.01em;
+}
+
+.evs-sub {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--evs-muted);
+}
+
+.evs-panel {
+  background: var(--evs-panel);
+  border: 1px solid var(--evs-line);
+  border-radius: var(--evs-radius);
+}
+
+.evs-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.evs-field {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 10px;
+}
+
+.evs-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--evs-muted);
+  text-transform: none;
+}
+
+.evs-value {
+  font-family: var(--evs-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--evs-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.evs-hint {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--evs-muted);
+}
+
+.evs-hint strong { color: var(--evs-text); }
+
+.evs-btn {
+  appearance: none;
+  border: 1px solid var(--evs-line-strong);
+  background: #fff;
+  color: var(--evs-text);
+  border-radius: var(--evs-radius-sm);
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.evs-btn:hover { background: var(--evs-panel); border-color: var(--evs-brand); }
+.evs-btn:focus-visible { outline: 2px solid var(--evs-brand); outline-offset: 2px; }
+.evs-btn[aria-pressed='true'] { background: var(--evs-brand-soft); border-color: var(--evs-brand); color: var(--evs-brand); }
+.evs-btn--ghost { background: transparent; border-color: transparent; color: var(--evs-muted); }
+
+.evs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--evs-brand-soft);
+  color: var(--evs-brand);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+input[type='range'] {
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--evs-line-strong);
+}
+
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--evs-brand);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(20, 30, 45, 0.35);
+}
+
+input[type='range']:focus-visible { outline: 2px solid var(--evs-brand); outline-offset: 3px; border-radius: 999px; }
+
+select,
+input[type='text'],
+input[type='number'] {
+  font: inherit;
+  font-size: 13px;
+  color: var(--evs-text);
+  background: #fff;
+  border: 1px solid var(--evs-line-strong);
+  border-radius: var(--evs-radius-sm);
+  padding: 6px 8px;
+  width: 100%;
+}
+
+select:focus-visible,
+input[type='text']:focus-visible,
+input[type='number']:focus-visible {
+  outline: 2px solid var(--evs-brand);
+  outline-offset: 1px;
+}
+
+.evs-fallback {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--evs-radius-sm);
+  background: var(--evs-accent-soft);
+  border: 1px solid #f0d9bd;
+  color: #7a4a12;
+  font-size: 13px;
+}

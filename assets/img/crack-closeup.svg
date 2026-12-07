@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 960" width="1280" height="960" role="img" aria-label="混凝土表面裂缝近景，右侧放置标尺">
+  <defs>
+    <linearGradient id="conc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9b4ab"/>
+      <stop offset="0.45" stop-color="#a29c93"/>
+      <stop offset="1" stop-color="#8b857c"/>
+    </linearGradient>
+    <linearGradient id="crack" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2b2a28"/>
+      <stop offset="1" stop-color="#3b3a37"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <clipPath id="frame"><rect width="1280" height="960"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="960" fill="url(#conc)"/>
+    <g opacity="0.35" fill="#7d776e">
+      <ellipse cx="200" cy="150" rx="120" ry="70"/>
+      <ellipse cx="980" cy="210" rx="150" ry="90"/>
+      <ellipse cx="420" cy="800" rx="170" ry="80"/>
+      <ellipse cx="1120" cy="760" rx="120" ry="70"/>
+    </g>
+    <g fill="#6f6a62" opacity="0.5">
+      <circle cx="90" cy="420" r="6"/><circle cx="160" cy="470" r="4"/><circle cx="240" cy="380" r="7"/>
+      <circle cx="330" cy="520" r="5"/><circle cx="420" cy="300" r="4"/><circle cx="520" cy="610" r="6"/>
+      <circle cx="640" cy="200" r="5"/><circle cx="720" cy="720" r="4"/><circle cx="840" cy="430" r="7"/>
+      <circle cx="930" cy="600" r="5"/><circle cx="1040" cy="330" r="6"/><circle cx="1160" cy="520" r="4"/>
+      <circle cx="1180" cy="880" r="6"/><circle cx="300" cy="880" r="5"/><circle cx="560" cy="120" r="4"/>
+    </g>
+    <g stroke="#6a655d" stroke-width="1.4" opacity="0.7" fill="none">
+      <path d="M0 120 H1280 M0 300 H1280 M0 640 H1280 M0 820 H1280" opacity="0.25"/>
+      <path d="M180 0 V960 M760 0 V960 M1100 0 V960" opacity="0.18"/>
+    </g>
+    <g>
+      <path d="M120 210 C220 260 250 330 330 360 C420 392 470 470 540 520 C610 570 660 640 760 690 C840 730 900 790 1010 830"
+            stroke="url(#crack)" stroke-width="26" fill="none" stroke-linecap="round" opacity="0.18" filter="url(#soft)"/>
+      <path d="M120 210 C220 260 250 330 330 360 C420 392 470 470 540 520 C610 570 660 640 760 690 C840 730 900 790 1010 830"
+            stroke="url(#crack)" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M330 360 C360 320 420 300 470 250" stroke="#33322f" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.85"/>
+      <path d="M540 520 C560 470 620 450 660 400" stroke="#33322f" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
+      <path d="M760 690 C790 660 830 650 870 620" stroke="#33322f" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8"/>
+      <path d="M470 470 C500 490 520 520 545 535" stroke="#3a3936" stroke-width="3" fill="none" opacity="0.6"/>
+    </g>
+    <path d="M980 260 C1020 340 1010 430 960 520 C930 580 900 620 900 700" stroke="#8a5a2b" stroke-width="40" fill="none" opacity="0.16" filter="url(#soft)"/>
+    <g transform="translate(880 760) rotate(-8)">
+      <rect x="0" y="0" width="360" height="66" fill="#f4efe3" opacity="0.96" rx="4"/>
+      <g stroke="#33322f" stroke-width="2">
+        <path d="M0 0 V24 M40 0 V14 M60 0 V24 M100 0 V14 M120 0 V24 M160 0 V14 M180 0 V24 M220 0 V14 M240 0 V24 M280 0 V14 M300 0 V24 M340 0 V14"/>
+      </g>
+      <text x="10" y="52" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="26" fill="#33322f">0</text>
+      <text x="300" y="52" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="26" fill="#33322f">10 cm</text>
+    </g>
+    <g opacity="0.9">
+      <rect x="64" y="64" width="4" height="56" fill="#d98324"/>
+      <text x="90" y="94" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="26" fill="#f2efe8">裂缝宽度量测 · 近景影像</text>
+      <text x="90" y="126" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="18" fill="#dcd7cd">每一小块灰度 = 一个像素</text>
+    </g>
+    <rect width="1280" height="960" filter="url(#grain)" opacity="0.5" fill="none"/>
+  </g>
+</svg>

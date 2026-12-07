@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="工程数字孪生面板：三维构件、缺陷标记与监测曲线">
+  <defs>
+    <linearGradient id="dt-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b141d"/>
+      <stop offset="1" stop-color="#12212e"/>
+    </linearGradient>
+    <linearGradient id="dt-panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#132433"/>
+      <stop offset="1" stop-color="#0e1b27"/>
+    </linearGradient>
+    <pattern id="dt-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1b2f41" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="line-a" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3fa8a0"/>
+      <stop offset="1" stop-color="#7ee0c8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#dt-bg)"/>
+  <rect width="1600" height="900" fill="url(#dt-grid)" opacity="0.7"/>
+
+  <g>
+    <rect x="56" y="56" width="540" height="60" rx="8" fill="#0f1e2b" stroke="#1d3346"/>
+    <text x="80" y="95" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="24" fill="#dce8f2">构件监测 · 数字孪生面板</text>
+    <text x="420" y="95" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="16" fill="#7f95a8">2026-03-18 14:20</text>
+  </g>
+
+  <g>
+    <rect x="56" y="140" width="900" height="700" rx="10" fill="url(#dt-panel)" stroke="#1d3346"/>
+    <g stroke="#2f5168" stroke-width="2" fill="none" opacity="0.95">
+      <path d="M160 700 L160 380 L460 240 L760 380 L760 700 L460 800 Z"/>
+      <path d="M160 380 L460 500 L760 380"/>
+      <path d="M160 700 L460 800 L760 700"/>
+      <path d="M460 240 V500 M160 380 V700 M760 380 V700 M460 500 V800"/>
+      <path d="M310 310 L610 310 M310 310 V460 M610 310 V460 M310 460 L610 460"/>
+      <path d="M220 235 L520 95 L820 235" opacity="0.4"/>
+    </g>
+    <g stroke="#4b7a96" stroke-width="1" opacity="0.5">
+      <path d="M160 700 L760 700 M160 660 L760 660 M160 620 L760 620"/>
+      <path d="M220 700 V760 M300 700 V780 M380 700 V770 M540 700 V790 M620 700 V770 M700 700 V760"/>
+    </g>
+
+    <g>
+      <circle cx="310" cy="460" r="16" fill="#c0392b" opacity="0.22"/>
+      <circle cx="310" cy="460" r="7" fill="#e05445"/>
+      <path d="M310 460 H430" stroke="#e05445" stroke-width="2" stroke-dasharray="5 5"/>
+      <rect x="430" y="428" width="220" height="64" rx="6" fill="#1a1013" stroke="#e05445" opacity="0.95"/>
+      <text x="446" y="456" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="16" fill="#ffb3aa">缺陷 D-07 · 裂缝</text>
+      <text x="446" y="480" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="14" fill="#d8a09a">宽 0.32 mm · 长度 1.1 m</text>
+    </g>
+    <g>
+      <circle cx="610" cy="310" r="16" fill="#2a8f86" opacity="0.22"/>
+      <circle cx="610" cy="310" r="7" fill="#4fc3b6"/>
+      <path d="M610 310 H740" stroke="#4fc3b6" stroke-width="2" stroke-dasharray="5 5"/>
+      <rect x="740" y="278" width="200" height="64" rx="6" fill="#0d1b1c" stroke="#2a8f86"/>
+      <text x="756" y="306" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="16" fill="#9fe6dc">测点 S-12 · 沉降</text>
+      <text x="756" y="330" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="14" fill="#79b8b0">-2.4 mm（阈值 ±5 mm）</text>
+    </g>
+    <g>
+      <circle cx="460" cy="800" r="16" fill="#d98324" opacity="0.22"/>
+      <circle cx="460" cy="800" r="7" fill="#f0a044"/>
+      <path d="M460 800 H580" stroke="#f0a044" stroke-width="2" stroke-dasharray="5 5"/>
+      <rect x="580" y="768" width="190" height="64" rx="6" fill="#1d1610" stroke="#d98324"/>
+      <text x="596" y="796" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="16" fill="#ffd2a1">钢筋锈胀 · 复查</text>
+      <text x="596" y="820" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="14" fill="#cf9d6c">优先级 2 · 下次巡检</text>
+    </g>
+    <text x="86" y="806" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="15" fill="#6f8798">三维构件模型</text>
+  </g>
+
+  <g>
+    <rect x="984" y="140" width="560" height="216" rx="10" fill="url(#dt-panel)" stroke="#1d3346"/>
+    <text x="1010" y="176" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="17" fill="#8ba3b6">测点 S-12 累计沉降（mm）</text>
+    <g stroke="#1e3346" stroke-width="1">
+      <path d="M1010 320 H1510 M1010 280 H1510 M1010 240 H1510 M1010 200 H1510"/>
+    </g>
+    <path d="M1010 250 L1070 258 L1130 266 L1190 278 L1250 276 L1310 292 L1370 300 L1430 296 L1490 306"
+          fill="none" stroke="url(#line-a)" stroke-width="3"/>
+    <g fill="#7ee0c8">
+      <circle cx="1070" cy="258" r="3.5"/><circle cx="1190" cy="278" r="3.5"/><circle cx="1310" cy="292" r="3.5"/><circle cx="1430" cy="296" r="3.5"/>
+    </g>
+    <path d="M1010 290 H1510" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.8"/>
+    <text x="1454" y="284" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="13" fill="#e05445">阈值</text>
+  </g>
+
+  <g>
+    <rect x="984" y="376" width="268" height="196" rx="10" fill="url(#dt-panel)" stroke="#1d3346"/>
+    <text x="1010" y="412" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="16" fill="#8ba3b6">裂缝数量</text>
+    <text x="1010" y="470" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="46" fill="#ffb3aa">27</text>
+    <text x="1010" y="506" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="15" fill="#6f8798">本季度新增 4 条</text>
+    <text x="1010" y="548" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="15" fill="#4fc3b6">↑ 需关注西侧框架</text>
+  </g>
+  <g>
+    <rect x="1276" y="376" width="268" height="196" rx="10" fill="url(#dt-panel)" stroke="#1d3346"/>
+    <text x="1302" y="412" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="16" fill="#8ba3b6">影像覆盖</text>
+    <text x="1302" y="470" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="46" fill="#dce8f2">96%</text>
+    <text x="1302" y="506" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="15" fill="#6f8798">1 842 张 / 12 个站位</text>
+    <text x="1302" y="548" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="15" fill="#f0a044">剩余区域待补拍</text>
+  </g>
+
+  <g>
+    <rect x="984" y="602" width="560" height="238" rx="10" fill="url(#dt-panel)" stroke="#1d3346"/>
+    <text x="1010" y="638" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="16" fill="#8ba3b6">缺陷清单（按风险排序）</text>
+    <g font-family="Inter, 'Noto Sans SC', sans-serif" font-size="15">
+      <g fill="#dce8f2">
+        <text x="1010" y="676">D-07</text><text x="1090" y="676">裂缝 · 西侧框架</text><text x="1380" y="676">0.32 mm</text>
+        <text x="1010" y="714">D-03</text><text x="1090" y="714">剥落 · 主梁底面</text><text x="1380" y="714">0.6 m²</text>
+        <text x="1010" y="752">D-11</text><text x="1090" y="752">渗水 · 伸缩缝</text><text x="1380" y="752">2 处</text>
+        <text x="1010" y="790">D-02</text><text x="1090" y="790">锈胀 · 立柱</text><text x="1380" y="790">0.9 m</text>
+      </g>
+      <g fill="#e05445"><circle cx="1050" cy="671" r="4"/><circle cx="1050" cy="709" r="4"/></g>
+      <g fill="#d98324"><circle cx="1050" cy="747" r="4"/><circle cx="1050" cy="785" r="4"/></g>
+    </g>
+  </g>
+
+  <g opacity="0.9">
+    <text x="80" y="888" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="14" fill="#5d7387">数据来源：巡检影像 · 变形监测 · 点云/网格模型</text>
+  </g>
+</svg>

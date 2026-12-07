@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从三维重建到工程运维 · 第0章 工程视觉绪论</title>
+<meta name="description" content="数字孪生不是三维模型，而是模型、监测数据与业务流程在同一空间里的对齐。">
+<meta name="generator" content="EngineeringVisionStudio 0.1.0">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="runtime/reader.css">
+</head>
+<body id="top" data-page-id="p-07">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header"><a class="brand" href="index.html">第0章 工程视觉绪论 <small>第0章 工程视觉绪论</small></a><span class="header-spacer"></span><span class="page-count">07 / 08</span><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc">目录</button><nav class="header-nav" aria-label="翻页"><a href="06-reconstruction.html">← 上一页</a><a href="08-knowledge-map.html">下一页 →</a></nav></header><nav class="toc" id="toc" data-open="false" aria-label="全书目录"><p class="toc-heading">第0章 工程视觉绪论 · 第0章 工程视觉绪论</p><div class="toc-grid"><a class="toc-item" href="01-new-eyes.html"><span class="num">01</span><span>当工程师拥有一双新的眼睛</span></a><a class="toc-item" href="02-what-it-does.html"><span class="num">02</span><span>工程视觉可以做什么</span></a><a class="toc-item" href="03-pixels.html"><span class="num">03</span><span>一张照片里包含什么</span></a><a class="toc-item" href="04-camera-model.html"><span class="num">04</span><span>从像素到实际尺寸</span></a><a class="toc-item" href="05-processing-to-ai.html"><span class="num">05</span><span>从图像处理到AI</span></a><a class="toc-item" href="06-reconstruction.html"><span class="num">06</span><span>从二维图像到三维世界</span></a><a class="toc-item" href="07-digital-twin.html" aria-current="page"><span class="num">07</span><span>从三维重建到工程运维</span></a><a class="toc-item" href="08-knowledge-map.html"><span class="num">08</span><span>工程视觉知识地图</span></a></div><div class="toc-sub" data-page-outline></div></nav>
+<main class="article" id="main">
+<p class="eyebrow">第0章 工程视觉绪论 · 第 7 节</p>
+<header class="article-header">
+<h1>从三维重建到工程运维</h1>
+<p class="lede">数字孪生不是三维模型，而是模型、监测数据与业务流程在同一空间里的对齐。</p>
+</header>
+<div class="page-meta"><span>更新于 2026-03-18</span><span>阅读约 2 分钟</span><span>图文小节</span></div>
+<p class="evs-p" data-block-id="b1" data-edit="text">有了模型之后，最常见的问题是“然后呢”。一个炫酷的三维场景，如果不能回答“这条裂缝上次是什么时候发现的、现在宽了多少、需不需要维修”，它对运维的价值就有限。</p>
+<h2 class="evs-heading" id="h-b2" data-block-id="b2" data-edit="text">数字孪生：模型 + 数据 + 决策</h2>
+<p class="evs-p" data-block-id="b3" data-edit="text">工程语境里的数字孪生，本质上是一个<strong>对齐</strong>问题：三维模型给出空间位置，监测系统给出时间序列，缺陷清单给出业务状态，三者通过构件编号与坐标系关联起来，才能形成可查询、可追溯的数字空间。</p>
+<figure class="evs-figure evs-figure--full evs-hotspot-figure" data-block-id="b4"><div class="evs-hotspot" data-hotspot data-mode="hover"><img src="assets/img/digital-twin.svg" alt="数字孪生面板：三维构件、缺陷标记与监测曲线" loading="lazy" decoding="async"><div class="evs-hotspot-layer"><button type="button" class="evs-hotspot-dot" data-hotspot-index="0" style="left:19.4%;top:51.1%" data-title="缺陷 D-07" data-text="裂缝的宽度、位置与发现时间都挂在构件上，点开可以回到当时的影像。" aria-label="1. 缺陷 D-07" aria-expanded="false"><span class="evs-hotspot-num">1</span><span class="evs-hotspot-ring" aria-hidden="true"></span></button><button type="button" class="evs-hotspot-dot" data-hotspot-index="1" style="left:38.1%;top:34.4%" data-title="测点 S-12" data-text="累计沉降曲线与阈值线在这里显示，用于判断是否需要复核。" aria-label="2. 测点 S-12" aria-expanded="false"><span class="evs-hotspot-num">2</span><span class="evs-hotspot-ring" aria-hidden="true"></span></button><button type="button" class="evs-hotspot-dot" data-hotspot-index="2" style="left:79%;top:80%" data-title="缺陷清单" data-text="按风险排序的待办列表，是数字孪生真正被运维使用的入口。" aria-label="3. 缺陷清单" aria-expanded="false"><span class="evs-hotspot-num">3</span><span class="evs-hotspot-ring" aria-hidden="true"></span></button></div><div class="evs-hotspot-card" data-hotspot-card hidden></div></div><figcaption class="evs-caption">典型面板：左侧是构件与缺陷标记，右侧是测点曲线、指标卡与缺陷清单。每个圆点都能回溯到原始影像。</figcaption><ol class="evs-hotspot-legend" aria-label="标注点说明"><li><button type="button" class="evs-hotspot-legend-btn" data-hotspot-index="0"><span class="evs-hotspot-num">1</span><span class="evs-hotspot-legend-text"><strong>缺陷 D-07</strong><span class="evs-hotspot-text">裂缝的宽度、位置与发现时间都挂在构件上，点开可以回到当时的影像。</span></span></button></li><li><button type="button" class="evs-hotspot-legend-btn" data-hotspot-index="1"><span class="evs-hotspot-num">2</span><span class="evs-hotspot-legend-text"><strong>测点 S-12</strong><span class="evs-hotspot-text">累计沉降曲线与阈值线在这里显示，用于判断是否需要复核。</span></span></button></li><li><button type="button" class="evs-hotspot-legend-btn" data-hotspot-index="2"><span class="evs-hotspot-num">3</span><span class="evs-hotspot-legend-text"><strong>缺陷清单</strong><span class="evs-hotspot-text">按风险排序的待办列表，是数字孪生真正被运维使用的入口。</span></span></button></li></ol></figure>
+<figure class="evs-figure evs-figure--full" data-block-id="b5"><div class="evs-table-wrap"><table class="evs-table"><thead><tr><th scope="col">数据</th><th scope="col">频率</th><th scope="col">来源</th><th scope="col">运维用途</th></tr></thead><tbody><tr><td>巡检影像</td><td>季度 / 专项</td><td>人工拍摄、无人机</td><td>缺陷发现与复核</td></tr><tr><td>点云与模型</td><td>年度 / 竣工</td><td>摄影测量、激光扫描</td><td>尺寸复核、变更比对</td></tr><tr><td>变形监测</td><td>小时 / 天</td><td>全站仪、GNSS、传感器</td><td>异常预警</td></tr><tr><td>缺陷清单</td><td>事件驱动</td><td>巡检记录、算法辅助</td><td>维修计划与责任追踪</td></tr></tbody></table></div><figcaption class="evs-caption">同一构件上可能同时存在多种数据，它们的频率、精度与来源都不同。</figcaption></figure>
+<h2 class="evs-heading" id="h-b6" data-block-id="b6" data-edit="text">对齐，是最难也最关键的一步</h2>
+<aside class="evs-callout evs-callout--warn" data-block-id="b7"><div class="evs-callout-head"><svg class="evs-icon " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg><span>常见的三类错位</span></div><div class="evs-callout-body" data-edit="text">坐标系不统一（模型是局部坐标，监测是工程坐标）；构件编号不一致（图纸、现场、系统三套编号）；时间标签不可靠（拍摄时间与实际状态不符）。</div></aside>
+<figure class="evs-figure evs-figure--wide evs-placeholder" data-block-id="b8"><div class="evs-placeholder-frame"><img src="assets/img/digital-twin.svg" alt="数字孪生面板示意图" loading="lazy"><div class="evs-placeholder-tag">交互实验待开发</div></div><div class="evs-placeholder-meta"><strong>DigitalTwinViewer：三维构件、缺陷标记与监测曲线联动</strong><span>下一版将提供可点击的三维构件与真实缺陷清单联动：点选构件查看历史影像、缺陷变化与监测曲线，并演示坐标对齐前后的差异。</span></div></figure>
+<p class="evs-p" data-block-id="b9" data-edit="text">从工程角度看，判断一个数字孪生是否可用，标准很朴素：<strong>能不能在三十秒内回答“这个构件现在什么状态、依据是什么”</strong>。做不到这一点的三维展示，再漂亮也只是展示。</p>
+<nav class="article-nav" aria-label="页脚翻页"><a class="prev" href="06-reconstruction.html"><span>上一页</span><strong>从二维图像到三维世界</strong></a><a class="next" href="08-knowledge-map.html"><span>下一页</span><strong>工程视觉知识地图</strong></a></nav>
+<footer class="footer"><span>第0章 工程视觉绪论 · 工程视觉课程组</span><span>EngineeringVisionStudio 导出 · v0.1.0</span></footer>
+</main>
+<script src="runtime/reader.js" defer></script>
+</body>
+</html>

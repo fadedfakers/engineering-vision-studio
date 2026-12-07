@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一张照片里包含什么 · 第0章 工程视觉绪论</title>
+<meta name="description" content="影像不是画面，而是一个数字矩阵：每个像素有位置、有颜色、有噪声。">
+<meta name="generator" content="EngineeringVisionStudio 0.1.0">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="runtime/reader.css">
+</head>
+<body id="top" data-page-id="p-03">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header"><a class="brand" href="index.html">第0章 工程视觉绪论 <small>第0章 工程视觉绪论</small></a><span class="header-spacer"></span><span class="page-count">03 / 08</span><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc">目录</button><nav class="header-nav" aria-label="翻页"><a href="02-what-it-does.html">← 上一页</a><a href="04-camera-model.html">下一页 →</a></nav></header><nav class="toc" id="toc" data-open="false" aria-label="全书目录"><p class="toc-heading">第0章 工程视觉绪论 · 第0章 工程视觉绪论</p><div class="toc-grid"><a class="toc-item" href="01-new-eyes.html"><span class="num">01</span><span>当工程师拥有一双新的眼睛</span></a><a class="toc-item" href="02-what-it-does.html"><span class="num">02</span><span>工程视觉可以做什么</span></a><a class="toc-item" href="03-pixels.html" aria-current="page"><span class="num">03</span><span>一张照片里包含什么</span></a><a class="toc-item" href="04-camera-model.html"><span class="num">04</span><span>从像素到实际尺寸</span></a><a class="toc-item" href="05-processing-to-ai.html"><span class="num">05</span><span>从图像处理到AI</span></a><a class="toc-item" href="06-reconstruction.html"><span class="num">06</span><span>从二维图像到三维世界</span></a><a class="toc-item" href="07-digital-twin.html"><span class="num">07</span><span>从三维重建到工程运维</span></a><a class="toc-item" href="08-knowledge-map.html"><span class="num">08</span><span>工程视觉知识地图</span></a></div><div class="toc-sub" data-page-outline></div></nav>
+<main class="article" id="main">
+<p class="eyebrow">第0章 工程视觉绪论 · 第 3 节</p>
+<header class="article-header">
+<h1>一张照片里包含什么</h1>
+<p class="lede">影像不是画面，而是一个数字矩阵：每个像素有位置、有颜色、有噪声。</p>
+</header>
+<div class="page-meta"><span>更新于 2026-03-18</span><span>阅读约 3 分钟</span><span>交互实验 1 个</span></div>
+<p class="evs-p" data-block-id="b1" data-edit="text">一张 1200 万像素的工程照片，在计算机里不是一个“漂亮的场景”，而是一千二百万个数字。每个数字对应一个像素的亮度与颜色，按行列排成一个矩阵。理解这一点，是从“看图”走向“处理图像”的第一步。</p>
+<h2 class="evs-heading" id="h-b2" data-block-id="b2" data-edit="text">从光到数字</h2>
+<p class="evs-p" data-block-id="b3" data-edit="text">光线穿过镜头，落在传感器的像素阵列上。每个感光单元把自己的光照强度转换成电压，再由模数转换器变成一个整数。彩色影像通常在感光单元前加一层滤色片，这就是常见的 RGB 三通道结构：每个像素用三个 0–255 的整数描述红、绿、蓝的分量。</p>
+<figure class="evs-figure evs-figure--wide" data-block-id="b4"><div class="evs-table-wrap"><table class="evs-table"><thead><tr><th scope="col">分辨率</th><th scope="col">像素数</th><th scope="col">8 位 RGB 单张约</th><th scope="col">常见用途</th></tr></thead><tbody><tr><td>1280 × 720</td><td>92 万</td><td>2.7 MB</td><td>预览、现场快速记录</td></tr><tr><td>1920 × 1080</td><td>207 万</td><td>6.2 MB</td><td>一般巡检、视频抽帧</td></tr><tr><td>4000 × 3000</td><td>1200 万</td><td>36 MB</td><td>缺陷细节、近景测量</td></tr><tr><td>6000 × 4000</td><td>2400 万</td><td>72 MB</td><td>远距离、需要裁切放大的场景</td></tr><tr><td>多相机阵列</td><td>—</td><td>GB 级</td><td>三维重建、多视角同步采集</td></tr></tbody></table></div><figcaption class="evs-caption">常见的分辨率与数据量。像素越多，细节越多，但计算与传输的代价也越高。</figcaption></figure>
+<h2 class="evs-heading" id="h-b5" data-block-id="b5" data-edit="text">像素实验：把影像拆开看</h2>
+<p class="evs-p" data-block-id="b6" data-edit="text">下面这个实验把一张工程影像放大到可以看见单个像素。移动鼠标，观察坐标、RGB 值和局部放大区域如何一起变化。建议先看裂缝影像，再看标定靶标。</p>
+<figure class="evs-figure evs-figure--bleed evs-figure--component" data-block-id="b7"><div class="evs-component-head"><span class="evs-component-badge">交互实验</span><span class="evs-component-name">图像像素实验 · ImagePixelLab</span><span class="evs-component-version">v0.1.0</span></div><div class="evs-component-frame" style="--evs-component-h:660px"><iframe src="component-library/image-pixel-lab/index.html?p=%7B%22image%22%3A%22crack%22%2C%22zoom%22%3A10%2C%22showGrid%22%3Atrue%2C%22showValues%22%3Atrue%7D" title="图像像素实验" loading="lazy" referrerpolicy="no-referrer" data-component-id="image-pixel-lab" data-instance-id="inst-pixel-1"></iframe><div class="evs-component-fallback" hidden>交互组件未能加载。可先阅读下方文字说明，或刷新页面重试。</div></div><figcaption class="evs-caption">图像像素实验：在影像上选择像素，查看它的坐标与颜色，并放大邻域观察边缘如何过渡。</figcaption></figure>
+<aside class="evs-callout evs-callout--tip" data-block-id="b8"><div class="evs-callout-head"><svg class="evs-icon " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M17 7h2v13H8"/></svg><span>操作与观察</span></div><div class="evs-callout-body" data-edit="text">操作：在左侧影像上点击或拖动选择像素，用滑块改变放大倍数。观察：裂缝边缘的灰度是一条过渡带，而不是一刀切的分界线；放大倍数越高，单个像素的“块”越明显。</div></aside>
+<h2 class="evs-heading" id="h-b9" data-block-id="b9" data-edit="text">三个常见误解</h2>
+<ol class="evs-list" data-block-id="b10" data-edit="items"><li><strong>像素越多就越准</strong>：分辨率只是下限。镜头、对焦、运动模糊和光照，任何一项不清楚，像素再多也测不准。</li><li><strong>放大就等于看清</strong>：数字放大只是把同一个像素复制成更大的方块，不会凭空产生细节。</li><li><strong>颜色就是亮度</strong>：同一条裂缝在阴影里和高光下的灰度差别可能很大，所以检测算法通常要在亮度上做归一化。</li></ol>
+<p class="evs-p" data-block-id="b11" data-edit="text">还有一个常被忽略的量：<strong>一个像素对应多少毫米</strong>。这个量把像素和工程尺寸连接起来，也是下一节的主角。在 4000 像素宽的影像上，如果每像素对应 0.4 mm，那么一条 3 像素宽的裂缝约 1.2 mm——精度完全取决于这个换算关系。</p>
+<nav class="article-nav" aria-label="页脚翻页"><a class="prev" href="02-what-it-does.html"><span>上一页</span><strong>工程视觉可以做什么</strong></a><a class="next" href="04-camera-model.html"><span>下一页</span><strong>从像素到实际尺寸</strong></a></nav>
+<footer class="footer"><span>第0章 工程视觉绪论 · 工程视觉课程组</span><span>EngineeringVisionStudio 导出 · v0.1.0</span></footer>
+</main>
+<script src="runtime/reader.js" defer></script>
+</body>
+</html>
