@@ -1,4 +1,4 @@
-# DSH 插件源码（教材工作台）
+﻿# DSH 插件源码（教材工作台）
 
 把 `EngineeringVisionStudio/` 这套数字教材挂到 **DSH**（DeepSeek Harness）里的插件源码。
 它由两个「函数体」组成，交给 DSH 的动态 Cordis 插件机制执行：
@@ -86,3 +86,12 @@ ctx.timeout(() => inputActions.submit(), 40)
 3. 重建 Web 产物后刷新页面。
 
 这样重启后仍在，也能分发给其他 DSH 用户安装。
+
+## 两种形态
+
+| 形态 | 位置 | 适用 |
+|---|---|---|
+| 动态插件（会话内临时） | 本目录 `host.js` / `client.js` | 5 分钟试装、随时改，重启 DSH 后消失 |
+| **正式插件包（推荐）** | `package/`（`dsh.bundle` + `dsh.client` + 宿主路由） | 装进 profile，随 DSH 启动，长期可用、可分发 |
+
+正式包的安装、验证、卸载与排障见 `package/README.md`。两者不要同时启用，否则左侧栏会出现两个「教材工作台」。

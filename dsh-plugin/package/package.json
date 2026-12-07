@@ -1,0 +1,27 @@
+{
+  "name": "dsh-evs-studio",
+  "version": "0.1.0",
+  "description": "工程视觉数字教材工作台：DSH 左侧栏入口、全屏工作台与会话内对话窗口",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": { "default": "./src/index.js" },
+    "./client": { "default": "./lib/client.js" },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": ["@deepseek-ai/dsh-client-modules", "@deepseek-ai/dsh-client-ui-slots"],
+      "platform": "web"
+    }
+  },
+  "files": ["src", "lib", "cordis.patch.yml", "README.md"],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "private": true
+}

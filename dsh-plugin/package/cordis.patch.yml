@@ -1,0 +1,4 @@
+# 本包向 profile 组合里插入的一行插件
+- insert:
+    - id: evs-studio
+      name: dsh-evs-studio
